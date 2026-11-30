@@ -14,10 +14,10 @@ const STORY={
  hero:'ADLI',
  bab:[
   {tajuk:'BAB 1 — SETERU',lawan:'HARIMAU',bg:'gelanggangrahim',menang:1,rig:'lose',special:false,tenaga:0,lv:1.4,
-   pra:'Adli tiba di gelanggang keluarga Rahim, tempat beliau belajar seni pertahankan diri daripada guru silat yang dihormati di Kampung Sentosa Baru, iaitu Tok Bahar. Harimau sudah menunggu di tengah medan.',
+   pra:'Adli tiba di gelanggang keluarga Rahim, tempat beliau belajar seni pertahankan diri daripada guru silat yang dihormati di Kampung Sentosa Baru, iaitu Tok Bahar. Namun secara tiba tiba munculnya seorang pemuda dari puak taring kelam yang bernama Harimau di gelanggan keluarga Rahim.',
    selepas:'Adli tewas di tangan {lawan}. Dia masih belum cukup kuat.'},
-  {tajuk:'BAB 2 — TINGKATKAN ILMU',lawan:'TOK BAHAR',bg:'gelanggangrahim',menang:1,special:true,tenaga:50,lv:.5,hint:true,
-   pra:'Selepas tewas di tangan Harimau, Tok Bahar mula mengajar Adli menggunakan tenaga dalam. Tekan SPESIAL apabila bar biru penuh separuh.',
+  {tajuk:'BAB 2 — Tenaga dalaman lawan:'TOK BAHAR',bg:'gelanggangrahim',menang:1,special:true,tenaga:50,lv:.5,hint:true,
+   pra:'Selepas tewas di tangan Harimau, Tok Bahar mula mengajar Adli menggunakan tenaga dalam yang dipelajari dari ayahnya,. Tekan SPESIAL apabila bar biru penuh separuh.',
    selepas:'Adli menguasai tenaga dalam. Kini dia boleh melepaskan serangan Spesial.'},
   {tajuk:'BAB 3 — ASKAR REBELLION',lawan:'ASKAR',bg:'pasarsegar',menang:2,special:true,tenaga:0,lv:1,
    pra:'Askar Rebellion mengganas di Pasar Segar. Adli mesti menghentikan mereka.',
