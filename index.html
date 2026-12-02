@@ -173,10 +173,9 @@ for(const k in BG){const i=new Image();i.onload=()=>{BGI[k]=i};i.src=BG[k]}
 
 /* SPRITE: fail PNG mesti dalam folder yang sama dengan HTML ini */
 const FRAME_W=384,FRAME_H=512;
-/* CROP: potong bingkai sprite, nilai 0 hingga 0.5 (pecahan lebar bingkai). l = buang dari KIRI, r = buang dari KANAN.
-   win = pose menang, sp = pose spesial. Untuk satu watak sahaja, isi CROP_CH, cth CROP_CH.SAM={sp:{l:.1,r:0}} */
 const CROP={win:{l:.28,r:0},sp:{l:0,r:0}};
-CROP_CH.IBRAHIM={sp:{l:.1,r:0}}
+const CROP_CH={};
+CROP_CH.ISMAIL={sp:{l:.1,r:0}};
 const SPR={};
 
 function keyCell(px,SW,ox,oy){
