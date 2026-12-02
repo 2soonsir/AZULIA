@@ -80,6 +80,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#vl,#vr,.vsbig{animation:none}}
 #menu{gap:8px}#menu .btn{padding:9px 22px;font-size:16px}
 </style>
+<script src="biodata.js"></script>
+<script src="story.js"></script>
 </head>
 <body>
 <div id="app">
@@ -110,7 +112,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <button class="btn mode" data-m="story">CERITA<small>Kalahkan semua lawan, ikut jalan cerita</small></button>
   <button class="btn mode" data-m="arcade">ARCADE<small>Lawan semua watak, tewaskan bos</small></button>
   <button class="btn mode" data-m="train">LATIHAN<small>Cuba spesial dan combo tanpa tekanan</small></button>
-  <button class="btn mode" data-m="biodata">BIODATA<smalL>Biodata watak</smalL></small></button>
+  <button class="btn mode" data-m="biodata">BIODATA<small>Profil semua watak</small></button>
   <button class="btn alt" id="df">Kesukaran: BIASA</button>
   <button class="btn alt" id="mu">Bunyi: HIDUP</button>
 </div>
@@ -152,7 +154,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div class="skip">Tekan untuk mula</div>
 </div>
 
-<script src="story.js"></script>
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),W=320,H=180,GY=152;
 g.imageSmoothingEnabled=false;
@@ -224,14 +225,16 @@ const SFX={lompat:()=>tone(300,600,.12,'square',.08),ayun:()=>tone(500,200,.08,'
 function snd(n){if(mute)return;if(FILES[n]){try{new Audio(FILES[n]).play().catch(()=>{})}catch(e){}return}if(SFX[n])SFX[n]()}
 function showSp(f){spTxt={t:f.c.sn,l:50,x:f.x,c:f.c.fc}}
 $('mu').onclick=()=>{mute=!mute;$('mu').textContent='Bunyi: '+(mute?'MATI':'HIDUP');if(bgm){mute?bgm.pause():bgm.play().catch(()=>{})}};
-/* 4 watak pertama = boleh dipilih. npc:1 = hanya lawan cerita */
+/* npc:1 = hanya lawan cerita. secret:1 + unlock:N = watak rahsia, dibuka selepas menang Arcade N kali */
 const CH=[
 {n:'HARIMAU',sn:'Puak Taring Kelam',fc:'#ff7a1a',s:'Anak murid puak persilatan taring kelam ',sp:1.2,dm:1.3,hp:110,p:{sk:'#e0ac69',gi:'#e8731c',bt:'#3a1d0a',hr:'#1b1b1b',bd:'#1b1b1b'}},
 {n:'ADLI',sn:'Pak silat waja',fc:'#5ab0ff',s:'Anak murid tok Bahar dari persilatan silat waja',sp:2,dm:.85,hp:90,p:{sk:'#f1c9a0',gi:'#2f6fe0',bt:'#f4f4f4',hr:'#d9d9d9',bd:'#ffd23f'}},
 {n:'ZAMBRI',sn:'Rebellion',fc:'#ff3b4a',s:'komando pasukan Alpha dari gerakkan Rebellion',sp:1.6,dm:1,hp:100,p:{sk:'#c68642',gi:'#ececec',bt:'#c0172b',hr:'#111',bd:'#c0172b'}},
 {n:'RANDY',sn:'Rebellion',fc:'#6bff9a',s:'Komando pasukan Betaliun dari gerakkan Rebellion',sp:2.3,dm:.75,hp:80,p:{sk:'#8d5524',gi:'#2fb36b',bt:'#14532d',hr:'#6b4520',bd:'#fff'}},
 {n:'TOK BAHAR',npc:1,sn:'Pak silat wajau',fc:'#9ad0ff',s:'Guru kepada Adli dan anak dari guru Rahim',sp:1.4,dm:1,hp:120,p:{sk:'#c9a070',gi:'#f0f0e0',bt:'#5a4a30',hr:'#e8e8e8',bd:'#8a6a3a'}},
-{n:'YUSUF', sn
+{n:'YUSUF',sn:'-',fc:'#c77dff',s:'Isi keterangan Yusuf',sp:1.7,dm:1,hp:100,p:{sk:'#d9a066',gi:'#7a3fc0',bt:'#2b1055',hr:'#1b1b1b',bd:'#c77dff'}},
+{n:'SAM',secret:1,unlock:3,sn:'-',fc:'#ffe14a',s:'Isi keterangan Sam',sp:1.9,dm:1,hp:95,p:{sk:'#e0b080',gi:'#e8c33a',bt:'#5a4300',hr:'#2a1a0a',bd:'#fff'}},
+{n:'BELANG',secret:1,unlock:5,sn:'-',fc:'#ffffff',s:'Isi keterangan Belang',sp:1.8,dm:1.2,hp:110,p:{sk:'#b07a4a',gi:'#1b1b1b',bt:'#ff7a1a',hr:'#ff7a1a',bd:'#ffffff'}},
 {n:'ASKAR',npc:1,sn:'Rebellion',fc:'#ff5a3a',s:'Askar Rebellion dibawah pasukkan gerakkan khas',sp:1.6,dm:1,hp:100,p:{sk:'#c68642',gi:'#5a1020',bt:'#222',hr:'#222',bd:'#c0172b'}}];
 /* Fail gambar: <nama>.png = dalam pertarungan, <nama>1.png = skrin pilih watak (cth adli.png, adli1.png, tokbahar1.png).
    ht = tinggi watak dalam pertarungan (sama untuk semua = sama tinggi). */
@@ -328,8 +331,7 @@ function step(f,o,i){
  if(f.g&&!f.atk&&f.hs<=0)f.face=o.x>=f.x?1:-1;
 }
 
-/* ===== SPESIAL UNIK (f.at = bingkai sejak spesial bermula) ===== */
-const SD={HARIMAU:'Bola api besar',ADLI:'Bola ribut laju','ZAMBRI':'Dua nafas naga',RANDY:'Terjah kilat','TOK BAHAR':'Hujan 3 peluru',ASKAR:'Tembakan 3 das'};
+/* ===== SPESIAL UNIK (f.at = bingkai sejak spesial bermula). Nama spesial: lihat SD dalam biodata.js ===== */
 function spec(f,o){
  const n=f.c.n,a=f.at,fc=f.face;
  const P=d=>proj.push(Object.assign({x:f.x+fc*18,y:f.y-24,vx:fc*3.4,vy:0,r:6,d:14,kb:3,o:f},d));
@@ -439,14 +441,8 @@ function showEnd(){
  }
 }
 
-/* ===== ARCADE: lawan semua watak lain secara berturut, watak terakhir = bos ===== */
+/* ===== ARCADE: lawan semua watak lain secara berturut, watak terakhir = bos. Teks tamat: lihat ENDS dalam biodata.js ===== */
 let arc={order:[],i:0};
-const ENDS={HARIMAU:'Harimau mempertahankan gelaran juara. Tiada siapa lagi yang berani mencabar cakar apinya.',
- ADLI:'Adli membuktikan ilmu silat Tok Bahar tidak sia-sia. Namanya tersebar sehingga ke seberang Akalem.',
- ZAMBRI:'Zambri berdiri sebagai juara. Naga di dadanya akhirnya tenang .',
- RANDY:'Randy mengaalahkan semua yang menghalangnya, dia masih memburu kejuaraan.',
- 'TOK BAHAR':'Tok Bahar tersenyum. Sang guru masih belum tertanding walaupun usia semakin lanjut.',
- ASKAR:'Askar Rebellion mengibarkan benderanya.Mungkin naik pangkat mungkin tidak.'};
 function arcadeStart(){
  mode='arcade';arc.order=CH.map((c,i)=>i).filter(i=>i!==pick).sort(()=>Math.random()-.5);arc.i=0;arcadeIntro();
 }
