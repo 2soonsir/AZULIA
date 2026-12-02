@@ -14,9 +14,9 @@ const ENDS={HARIMAU:'Harimau mempertahankan gelaran juara. Tiada siapa lagi yang
 
 /* contoh: BIO.ADLI={umur:'17',tinggi:'170 cm',kisah:'...'} */
 const BIO={
- SAM:{umur:'18',tinggi:'172 cm',kisah:'Tulis kisah Sam di sini.'},
- ISMAIL:{umur:'',tinggi:'',kisah:''},
- 'JALAK HITAM':{umur:'',tinggi:'',kisah:''}
+ SAM:{umur:'18',tinggi:'172 cm',kisah:'merupakan student.'},
+ ISMAIL:{umur:'28 / 76',tinggi:'178',kisah:''},
+ 'JALAK HITAM':{umur:'139',tinggi:'180',kisah:''}
 };
 
 const arcN=()=>{try{return +localStorage.getItem('azulia_arc')||0}catch(e){return 0}};
