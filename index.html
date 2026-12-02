@@ -113,7 +113,6 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <button class="btn mode" data-m="arcade">ARCADE<small>Lawan semua watak, tewaskan bos</small></button>
   <button class="btn mode" data-m="train">LATIHAN<small>Cuba spesial dan combo tanpa tekanan</small></button>
   <button class="btn mode" data-m="biodata">BIODATA<small>Profil semua watak</small></button>
-  <button class="btn mode" data-m="blueprint">BLUEPRINT<small>Blueprint watak dan tempat</small></button>
   <button class="btn alt" id="df">Kesukaran: BIASA</button>
   <button class="btn alt" id="mu">Bunyi: HIDUP</button>
 </div>
@@ -174,9 +173,10 @@ for(const k in BG){const i=new Image();i.onload=()=>{BGI[k]=i};i.src=BG[k]}
 
 /* SPRITE: fail PNG mesti dalam folder yang sama dengan HTML ini */
 const FRAME_W=384,FRAME_H=512;
-/* Pose menang: potong sebahagian KIRI bingkai (0 hingga 0.5) supaya kesan bingkai sebelumnya tak tercampur.
-   Tukar nilai lalai, atau ikut watak cth WIN_CROP.SAM=.3 */
-const WIN_CROP={def:.28};
+/* CROP: potong bingkai sprite, nilai 0 hingga 0.5 (pecahan lebar bingkai). l = buang dari KIRI, r = buang dari KANAN.
+   win = pose menang, sp = pose spesial. Untuk satu watak sahaja, isi CROP_CH, cth CROP_CH.SAM={sp:{l:.1,r:0}} */
+const CROP={win:{l:.28,r:0},sp:{l:0,r:0}};
+const CROP_CH={};
 const SPR={};
 
 function keyCell(px,SW,ox,oy){
@@ -263,11 +263,11 @@ function drawF(c,f,x,y,face,sc=1){
  if(f.inv&&!f.ko)return; /* Sam hilang semasa teleport */
  const S=SPR[f.c.n.toUpperCase()];
  if(S&&S.width>0){
-  let col=0,row=0,cl=0;
-  if(f.win&&f.g&&!f.atk&&!f.ko){col=3;row=1;cl=Math.round(FRAME_W*(WIN_CROP[f.c.n]??WIN_CROP.def))} /* pose menang: bingkai ke-4 baris bawah, dipotong kiri */
+  let col=0,row=0,cl=0,cr=0,pz=null;
+  if(f.win&&f.g&&!f.atk&&!f.ko){col=3;row=1;pz='win'} /* pose menang: bingkai ke-4 baris bawah */
   else if(f.atk===ATK.p){col=0;row=1}
   else if(f.atk===ATK.k){col=1;row=1}
-  else if(f.atk===ATK.s){col=2;row=1}
+  else if(f.atk===ATK.s){col=2;row=1;pz='sp'}
   else if(Math.abs(f.vxm)>0){col=2+((f.t>>3)%2)}
   else{col=(f.t>>4)%2}
   const top=S.top??40,foot=S.foot??(FRAME_H-20),hh=(f.c.ht||62)*sc,k=hh/(foot-top),w=FRAME_W*k,h=FRAME_H*k;
@@ -276,7 +276,8 @@ function drawF(c,f,x,y,face,sc=1){
   if(face<0)c.scale(-1,1);
   if(f.ko)c.rotate(-Math.PI/2*0.9);
   if(f.flash>0)c.filter='brightness(2.5)';
-  c.drawImage(S,col*FRAME_W+cl,row*FRAME_H,FRAME_W-cl,FRAME_H,-w/2+cl*k,2*sc-foot*k,w-cl*k,h);
+  if(pz){const cc=(CROP_CH[f.c.n]&&CROP_CH[f.c.n][pz])||CROP[pz];cl=Math.round(FRAME_W*cc.l);cr=Math.round(FRAME_W*cc.r)}
+  c.drawImage(S,col*FRAME_W+cl,row*FRAME_H,FRAME_W-cl-cr,FRAME_H,-w/2+cl*k,2*sc-foot*k,w-(cl+cr)*k,h);
   c.filter='none';
   if(f.blk){c.fillStyle='rgba(90,215,255,.35)';c.fillRect(hh*.3,-hh*.95,5*sc,hh*.85);c.fillStyle='rgba(255,255,255,.6)';c.fillRect(hh*.3,-hh*.95,1.5*sc,hh*.85)}
   c.restore();
