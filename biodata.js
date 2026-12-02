@@ -10,7 +10,7 @@ const ENDS={HARIMAU:'Harimau mempertahankan gelaran juara. Tiada siapa lagi yang
  RANDY:'Randy mengaalahkan semua yang menghalangnya, dia masih memburu kejuaraan.',
  'TOK BAHAR':'Tok Bahar tersenyum. Sang guru masih belum tertanding walaupun usia semakin lanjut.',
  ASKAR:'Askar Rebellion mengibarkan benderanya.Mungkin naik pangkat mungkin tidak.',
- YUSUF:'Yusuf berdiri sebagai juara.',SAM:'Sam berdiri sebagai juara.',BELANG:'Belang berdiri sebagai juara.'};
+ YUSUF:'Yusuf berdiri sebagai juara.',ISMAIL:'Lagenda masih berbisa',SAM:'Sam berdiri sebagai juara.',BELANG:'Belang berdiri sebagai juara.'};
 
 /* contoh: BIO.ADLI={umur:'17',tinggi:'170 cm',kisah:'...'} */
 const BIO={};
