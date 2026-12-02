@@ -13,7 +13,11 @@ const ENDS={HARIMAU:'Harimau mempertahankan gelaran juara. Tiada siapa lagi yang
  YUSUF:'Yusuf berdiri sebagai juara.',ISMAIL:'Lagenda masih berbisa',SAM:'Sam berdiri sebagai juara.',BELANG:'Belang berdiri sebagai juara.'};
 
 /* contoh: BIO.ADLI={umur:'17',tinggi:'170 cm',kisah:'...'} */
-const BIO={};
+const BIO={
+ SAM:{umur:'18',tinggi:'172 cm',kisah:'Tulis kisah Sam di sini.'},
+ ISMAIL:{umur:'',tinggi:'',kisah:''},
+ 'JALAK HITAM':{umur:'',tinggi:'',kisah:''}
+};
 
 const arcN=()=>{try{return +localStorage.getItem('azulia_arc')||0}catch(e){return 0}};
 const avail=i=>!CH[i].secret||arcN()>=CH[i].unlock;
