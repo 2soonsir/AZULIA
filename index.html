@@ -113,6 +113,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <button class="btn mode" data-m="arcade">ARCADE<small>Lawan semua watak, tewaskan bos</small></button>
   <button class="btn mode" data-m="train">LATIHAN<small>Cuba spesial dan combo tanpa tekanan</small></button>
   <button class="btn mode" data-m="biodata">BIODATA<small>Profil semua watak</small></button>
+  <button class="btn mode" data-m="blueprint">BLUEPRINT<small></small></button>
   <button class="btn alt" id="df">Kesukaran: BIASA</button>
   <button class="btn alt" id="mu">Bunyi: HIDUP</button>
 </div>
@@ -246,7 +247,7 @@ const CH=[
    ht = tinggi watak dalam pertarungan (sama untuk semua = sama tinggi). */
 const fname=c=>c.n.toLowerCase().replace(/ /g,''),POR={};
 CH.forEach(c=>{loadSprite(c.n,fname(c)+'.png');const i=new Image();i.onload=()=>{POR[c.n]=i;drawSel()};i.src=fname(c)+'1.png'});
-const ARENAS=[{k:'gelanggangrahim',n:'Gelanggang Rahim'},{k:'sawahpadi',n:'Sawah Padi'},{k:'pasarsegar',n:'Pasar Segar'}];
+const ARENAS=[{k:'gelanggangrahim',n:'Gelanggang Rahim'},{k:'sawahpadi',n:'Sawah Padi'},{k:'gelanggangtaring',n:'Gelanggang Taring Kelam'},{k:'pengkalanrebellion',n:'HQ Rebellion'},{k:'pasarsegar',n:'Pasar Segar'}];
 
 const ATK={s:{s:99,e:0,n:24,r:0,d:0,k:0},p:{s:4,e:8,n:15,r:24,d:6,k:2},k:{s:6,e:11,n:21,r:30,d:10,k:3.5}};
 let pick=2,pick2=1,scene='splash',P1,P2,parts=[],shake=0,timer=0,bannerT=0,fin=false,endT=0;
