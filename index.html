@@ -168,7 +168,7 @@ const SPLASH={studio:'GAGAKZ STUDIO',tagline:'mempersembahkan',tajuk:'AZULIA',su
 /* ========================================================= */
 
 /* LATAR: fail PNG dalam folder yang sama. Cerita guna kunci ini (lihat story.js) */
-const BG={gelanggangrahim:'gelanggangrahim.png',sawahpadi:'sawahpadi.png',gelanggangtaring:'gelanggangtaring.png',pengkalanrebellion:'pengkalanrebellion.png',pasarsegar:'pasarsegar.png'},BGI={};
+const BG={gelanggangrahim:'gelanggangrahim.png',sawahpadi:'sawahpadi.png',gelanggangtaring:'gelanggangtaring.png',final:'final.png',semi:'semi.png',semi2:'semi2.png',sentosabaru:'sentosabaru.png',malaysia:'malaysia.png',pengkalanrebellion:'pengkalanrebellion.png',pasarsegar:'pasarsegar.png'},BGI={};
 let curBg='gelanggangrahim',arenaPick='gelanggangrahim',need=2;
 for(const k in BG){const i=new Image();i.onload=()=>{BGI[k]=i};i.src=BG[k]}
 
@@ -247,7 +247,7 @@ const CH=[
    ht = tinggi watak dalam pertarungan (sama untuk semua = sama tinggi). */
 const fname=c=>c.n.toLowerCase().replace(/ /g,''),POR={};
 CH.forEach(c=>{loadSprite(c.n,fname(c)+'.png');const i=new Image();i.onload=()=>{POR[c.n]=i;drawSel()};i.src=fname(c)+'1.png'});
-const ARENAS=[{k:'gelanggangrahim',n:'Gelanggang Rahim'},{k:'sawahpadi',n:'Sawah Padi'},{k:'gelanggangtaring',n:'Gelanggang Taring Kelam'},{k:'pengkalanrebellion',n:'HQ Rebellion'},{k:'pasarsegar',n:'Pasar Segar'}];
+const ARENAS=[{k:'gelanggangrahim',n:'Gelanggang Rahim'},{k:'sawahpadi',n:'Sawah Padi'},{k:'gelanggangtaring',n:'Gelanggang Puak Taring Kelam'},{k:'sentosabaru',n:'Bandar sentosa baru'},{k:'semi',n:'Arena Rebellion 1'},{k:'semi2',n:'Arena Rebbelion 2'},{k:'final',n:'Arena L.I.O.N'},{k:'malaysia',n:'Malaysia Arena'},{k:'pengkalanrebellion',n:'HQ Rebellion'},{k:'pasarsegar',n:'Pasar Segar'}];
 
 const ATK={s:{s:99,e:0,n:24,r:0,d:0,k:0},p:{s:4,e:8,n:15,r:24,d:6,k:2},k:{s:6,e:11,n:21,r:30,d:10,k:3.5}};
 let pick=2,pick2=1,scene='splash',P1,P2,parts=[],shake=0,timer=0,bannerT=0,fin=false,endT=0;
