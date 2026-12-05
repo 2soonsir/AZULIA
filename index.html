@@ -25,14 +25,6 @@ h1{margin:0;font-size:28px;color:var(--hot)}
 p{margin:0;font-size:14px;max-width:34ch;line-height:1.5}
 #ep{max-width:40ch}
 #eb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-#cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,360px)}
-.card{background:#231a3a;border:3px solid #3d2f63;border-radius:10px;padding:8px;color:var(--ink);font:inherit;cursor:pointer;touch-action:manipulation}
-.card.sel{border-color:var(--hot);background:#3a2b5c}
-.card.p1{border-color:#5ab0ff}
-.card canvas{width:64px;height:64px;display:block;margin:0 auto;border-radius:6px}
-.nm{margin-top:4px;font-weight:700;font-size:11px}
-.nm2{margin-top:4px;font-size:11px;color:var(--hot)}
-.card small{display:block;font-size:11px;opacity:.8}
 .btn{font:700 18px 'Courier New',monospace;padding:12px 26px;background:var(--hot);color:#14101f;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation}
 .btn.alt{background:transparent;color:var(--hot);border:2px solid var(--hot)}
 .btn.mode{width:min(80vw,300px)}
@@ -56,12 +48,39 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes bl{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.blink{animation:none}}
 #menu,#sel,#arena{background:radial-gradient(#2b1a4a,#14101f)}
-#pv{display:flex;align-items:stretch;gap:8px;width:min(100%,380px);justify-content:center}
-.pvb{flex:1;background:#231a3a;border:3px solid #3d2f63;border-radius:10px;padding:6px 4px;text-align:center;min-width:0}
-.pvb.act{border-color:var(--hot)}
-.pvb canvas{width:min(100%,120px);aspect-ratio:160/220;display:block;margin:0 auto}
-.pvb .pn{font-weight:700;font-size:14px}.pvb .ps{font-size:11px;color:var(--hot)}.pvb .pt{font-size:10px;opacity:.8}
-.vs{align-self:center;font-weight:700;color:#c0172b;font-size:20px;text-shadow:2px 2px 0 #000}
+/* ===== SKRIN PILIH WATAK (gaya Fighter Jalanan) ===== */
+#sel{gap:8px;background:linear-gradient(rgba(20,16,31,.72),rgba(20,16,31,.92)),url(select.png) center/cover no-repeat,radial-gradient(#2b1a4a,#14101f)}
+#sel h1{font-size:22px;letter-spacing:2px}
+#sbox{display:flex;gap:8px;width:min(100%,520px)}
+.spn{flex:1;min-width:0;border:3px solid #3d2f63;border-radius:10px;background:rgba(20,16,31,.72);padding:6px;text-align:center;overflow:hidden}
+.spn.p1{--pc:#ff7a1a}.spn.p2{--pc:#5ab0ff}
+.spn.act{border-color:var(--pc)}
+.spn .tag{font-size:11px;font-weight:700;color:var(--pc);text-align:left}
+.spn canvas{width:min(100%,130px);aspect-ratio:160/220;display:block;margin:0 auto}
+.spn .pn{font-weight:700;font-size:18px;letter-spacing:1px;color:#fff}
+.spn .ps{font-size:10px;color:var(--hot);min-height:1.2em}
+.spn .pt{font-size:9px;opacity:.8;min-height:3.6em;line-height:1.2}
+.br{display:flex;align-items:center;gap:4px;font-size:9px;margin-top:3px}
+.br span{width:44px;text-align:left}
+.br i{display:flex;gap:2px;flex:1}
+.br b{flex:1;height:7px;background:#2a2142;border-radius:1px}
+.br b.on{background:var(--pc)}
+#pv1 canvas.slide{animation:slL .28s ease-out}
+#pv2 canvas.slide{animation:slR .28s ease-out}
+@keyframes slL{from{transform:translateX(-24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes slR{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+#cards{display:grid;grid-template-columns:repeat(6,1fr);gap:16px 6px;width:min(100%,440px);padding-top:10px}
+.card{position:relative;background:#231a3a;border:2px solid #3d2f63;border-radius:6px;padding:2px;color:var(--ink);cursor:pointer;touch-action:manipulation;min-width:0}
+.card canvas{width:100%;aspect-ratio:1;display:block;border-radius:3px}
+.card .nm{font-size:8px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.card.c1{border-color:#ff7a1a}
+.card.c2{border-color:#5ab0ff}
+.card.act{background:#3a2b5c;animation:cb 1s steps(2) infinite}
+.card[data-tag]::before{content:attr(data-tag);position:absolute;top:-13px;left:0;right:0;font-size:9px;font-weight:700;text-align:center;color:#ff7a1a}
+.card.c2[data-tag]::before{color:#5ab0ff}
+@keyframes cb{50%{border-color:#fff}}
+@media(prefers-reduced-motion:reduce){#pv1 canvas.slide,#pv2 canvas.slide,.card.act{animation:none}}
+#sel #hint{font-size:10px;max-width:56ch;opacity:.8}
 #acards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,360px)}
 .ac{border:3px solid #3d2f63;border-radius:10px;overflow:hidden;cursor:pointer;background:#231a3a;touch-action:manipulation}
 .ac.sel{border-color:var(--hot)}
@@ -121,10 +140,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <div id="sel" class="ov off">
   <h1 id="st">Pilih Pahlawan Anda</h1>
-  <div id="pv">
-    <div class="pvb" id="pv1"><canvas id="pc1" width="160" height="220"></canvas><div class="pn" id="pn1"></div><div class="ps" id="ps1"></div><div class="pt" id="pt1"></div></div>
-    <div class="vs">VS</div>
-    <div class="pvb" id="pv2"><canvas id="pc2" width="160" height="220"></canvas><div class="pn" id="pn2"></div><div class="ps" id="ps2"></div><div class="pt" id="pt2"></div></div>
+  <div id="sbox">
+    <div class="spn p1" id="pv1"><div class="tag" id="tg1">1P</div><canvas id="pc1" width="160" height="220"></canvas><div class="pn" id="pn1"></div><div class="ps" id="ps1"></div><div class="br-w" id="br1"></div><div class="pt" id="pt1"></div></div>
+    <div class="spn p2" id="pv2"><div class="tag" id="tg2">CPU</div><canvas id="pc2" width="160" height="220"></canvas><div class="pn" id="pn2"></div><div class="ps" id="ps2"></div><div class="br-w" id="br2"></div><div class="pt" id="pt2"></div></div>
   </div>
   <div id="cards"></div>
   <div class="row"><button class="btn" id="go">Seterusnya</button><button class="btn alt" id="rnd" style="display:none">Random Musuh</button><button class="btn alt" id="bk">Kembali</button></div>
@@ -412,9 +430,9 @@ function updSel(){
  $('st').textContent=mode==='mp'?(s2?'Pemain 2: pilih pahlawan':'Pemain 1: pilih pahlawan'):(s2?(mode==='train'?'Pilih Sasaran Latihan':'Pilih Musuh Anda'):'Pilih Pahlawan Anda');
  $('go').textContent=s2?'Pilih Arena':(mode==='arcade'?'Mula Arcade':'Seterusnya');
  $('rnd').style.display=((mode==='solo'||mode==='train')&&s2)?'':'none';
- $('hint').innerHTML=mode==='mp'
-  ?'P1: A D gerak, W lompat, S tahan, F tumbuk, G tendang, H spesial.<br>P2: ← → gerak, ↑ lompat, ↓ tahan, J tumbuk, K tendang, L spesial.'
-  :'Papan kekunci: ← → gerak, ↑ lompat, J tumbuk, K tendang, L spesial, S/↓ tahan, P jeda.';
+ $('hint').innerHTML='Kursor: A D / ← → / ↑ ↓ · J atau Enter pilih · K atau Esc kembali<br>'+(mode==='mp'
+  ?'Dalam game — P1: A D gerak, W lompat, S tahan, F tumbuk, G tendang, H spesial.<br>P2: ← → gerak, ↑ lompat, ↓ tahan, J tumbuk, K tendang, L spesial.'
+  :'Dalam game: ← → gerak, ↑ lompat, J tumbuk, K tendang, L spesial, S/↓ tahan, P jeda.');
  sync();
 }
 function openSel(m){mode=m;selStage=1;hideAll();$('sel').classList.remove('off');scene='sel';updSel()}
@@ -489,7 +507,7 @@ function arcadeIntro(){
 function arcadeEnd(w,sk,on){
  if(w>0){
   if(arc.i<arc.order.length-1)showPanel('MENANG!','Kamu tewaskan '+on+sk+'.',[['Lawan seterusnya',()=>{arc.i++;arcadeIntro()}],['Menu utama',goMenu,true]]);
-  else showPanel('TAMAT ARCADE',ENDS[CH[pick].n]||'Kamu juara!',[['Menu utama',goMenu]]);
+  else{addArc();showPanel('TAMAT ARCADE',ENDS[CH[pick].n]||'Kamu juara!',[['Menu utama',goMenu]])}
  }else showPanel(w<0?'KALAH':'SERI',w<0?on+' terlalu kuat'+sk+'. Cuba lagi!':'Kedua-duanya sama kuat'+sk+'.',[['Cuba lagi',begin],['Menu utama',goMenu,true]]);
 }
 
@@ -595,28 +613,76 @@ function drawPort(k,c,cw,ch,cover,sc){
  if(im){const s=cover?Math.max(cw/im.width,ch/im.height):Math.min(cw/im.width,ch/im.height),w=im.width*s,h=im.height*s;k.drawImage(im,(cw-w)/2,cover?0:ch-h,w,h)}
  else drawF(k,{c,t:0,hs:0,flash:0,atk:null,at:0,g:true,ko:false,vxm:0,blk:false},cw/2,ch-4*sc,1,sc);
 }
+/* ===== PILIH WATAK: tetapan ===== */
+const SELCFG={
+ unlockAll:true, /* true = semua watak rahsia terbuka (untuk ujian). Tukar false bila nak guna sistem buka-kunci */
+ hideNpc:true    /* true = watak npc (Tok Bahar, Askar) tak muncul dalam roster */
+};
+const COLS=6; /* lajur roster, sama dengan CSS #cards */
+const arcWins=()=>{try{return+localStorage.getItem('azulia_arc')||0}catch(e){return 0}};
+const addArc=()=>{try{localStorage.setItem('azulia_arc',arcWins()+1)}catch(e){}};
+const isLk=c=>!!c.secret&&!SELCFG.unlockAll&&arcWins()<(c.unlock||1);
+const VIS=CH.map((c,i)=>i).filter(i=>!(SELCFG.hideNpc&&CH[i].npc));
+/* Bar SPEED / POWER / HEALTH (1-5 petak) dikira dari sp, dm, hp dalam CH */
+const rng=k=>{const a=CH.map(c=>c[k]);return[Math.min(...a),Math.max(...a)]},R_SP=rng('sp'),R_DM=rng('dm'),R_HP=rng('hp');
+const lvl=(v,r)=>Math.max(1,Math.min(5,Math.round(1+(v-r[0])/((r[1]-r[0])||1)*4)));
+function barsHTML(c){
+ return[['SPEED',c?lvl(c.sp,R_SP):0],['POWER',c?lvl(c.dm,R_DM):0],['HEALTH',c?lvl(c.hp,R_HP):0]]
+  .map(([n,v])=>'<div class="br"><span>'+n+'</span><i>'+'<b class="on"></b>'.repeat(v)+'<b></b>'.repeat(5-v)+'</i></div>').join('');
+}
+function qMark(k,w,h,fs,bg){
+ k.clearRect(0,0,w,h);if(bg){k.fillStyle='#14101f';k.fillRect(0,0,w,h)}
+ k.fillStyle='#5b4a8a';k.font='bold '+fs+'px monospace';k.textAlign='center';k.fillText('?',w/2,h*.68);
+}
+function panelPort(k,c,flip){
+ if(!c||isLk(c)){qMark(k,160,220,110,false);return}
+ k.save();if(flip){k.translate(160,0);k.scale(-1,1)}drawPort(k,c,160,220,false,3);k.restore();
+}
 function drawSel(){
  if(!cards.children.length)return;
- [...cards.children].forEach((b,i)=>drawPort(b.querySelector('canvas').getContext('2d'),CH[i],64,64,true,.9));
- drawPort($('pc1').getContext('2d'),CH[pick],160,220,false,3);
- const k=$('pc2').getContext('2d');
- if(selStage===2)drawPort(k,CH[pick2],160,220,false,3);
- else{k.clearRect(0,0,160,220);k.fillStyle='#5b4a8a';k.font='bold 90px monospace';k.textAlign='center';k.fillText('?',80,140)}
+ [...cards.children].forEach(b=>{const c=CH[+b.dataset.i],k=b.querySelector('canvas').getContext('2d');
+  if(isLk(c))qMark(k,64,64,44,true);else drawPort(k,c,64,64,true,.9)});
+ panelPort($('pc1').getContext('2d'),CH[pick],VS_FLIP.l);
+ panelPort($('pc2').getContext('2d'),selStage===2?CH[pick2]:null,VS_FLIP.r);
+}
+function fillP(k,c){
+ const lk=c&&isLk(c);
+ $('pn'+k).textContent=c&&!lk?c.n:'???';
+ $('ps'+k).textContent=c&&!lk?c.sn:'';
+ $('pt'+k).textContent=!c?'':lk?'Menang Arcade '+(c.unlock||1)+' kali untuk buka':c.s+' · '+SD[c.n];
+ $('br'+k).innerHTML=barsHTML(c&&!lk?c:null);
 }
 function sync(){
- const cur=selStage===2?pick2:pick;
- [...cards.children].forEach((b,i)=>{b.classList.toggle('sel',i===cur);b.classList.toggle('p1',selStage===2&&i===pick&&i!==cur)});
- $('pv1').classList.toggle('act',selStage===1);$('pv2').classList.toggle('act',selStage===2);
- const a=CH[pick],b=selStage===2?CH[pick2]:null;
- $('pn1').textContent=a.n;$('ps1').textContent=a.sn;$('pt1').textContent=a.s+' · '+SD[a.n];
- $('pn2').textContent=b?b.n:'???';$('ps2').textContent=b?b.sn:'';$('pt2').textContent=b?b.s+' · '+SD[b.n]:'';
+ const two=selStage===2,cur=two?pick2:pick,t2=mode==='mp'?'2P':'CPU';
+ [...cards.children].forEach(b=>{const i=+b.dataset.i,c=CH[i];
+  b.classList.toggle('c1',i===pick);b.classList.toggle('c2',two&&i===pick2);b.classList.toggle('act',i===cur);
+  b.querySelector('.nm').textContent=isLk(c)?'???':c.n;
+  if(i===pick)b.dataset.tag='1P';else if(two&&i===pick2)b.dataset.tag=t2;else delete b.dataset.tag;
+ });
+ $('pv1').classList.toggle('act',!two);$('pv2').classList.toggle('act',two);
+ $('tg1').textContent='1P';$('tg2').textContent=t2;
+ fillP(1,CH[pick]);fillP(2,two?CH[pick2]:null);
  drawSel();
 }
-CH.forEach((c,i)=>{
- const b=document.createElement('div');b.className='card';b.tabIndex=0;
- b.innerHTML='<canvas width="64" height="64"></canvas><div class="nm">'+c.n+'</div>';
- b.onclick=()=>{if(selStage===2)pick2=i;else pick=i;sync()};cards.appendChild(b);
+function choose(i){
+ if(selStage===2)pick2=i;else pick=i;
+ tone(700,900,.04,'square',.04);sync();
+ const el=$(selStage===2?'pc2':'pc1');el.classList.remove('slide');void el.offsetWidth;el.classList.add('slide');
+}
+VIS.forEach(i=>{
+ const c=CH[i],b=document.createElement('div');b.className='card';b.tabIndex=0;b.dataset.i=i;
+ b.innerHTML='<canvas width="64" height="64"></canvas><div class="nm"></div>';
+ b.onclick=()=>choose(i);cards.appendChild(b);
 });
+function selKey(e){
+ const k=nk(e),n=VIS.length,cur=selStage===2?pick2:pick,ix=VIS.indexOf(cur);
+ let d=0;
+ if(k==='a'||k==='ArrowLeft')d=-1;else if(k==='d'||k==='ArrowRight')d=1;
+ else if(k==='w'||k==='ArrowUp')d=-COLS;else if(k==='s'||k==='ArrowDown')d=COLS;
+ if(d){let j=ix+d;if(Math.abs(d)===COLS){if(j<0||j>=n)j=ix}else j=(j+n)%n;choose(VIS[j]);e.preventDefault();return}
+ if(k==='j'||k==='Enter'){$('go').click();e.preventDefault()}
+ else if(k==='k'||k==='Escape'){$('bk').click();e.preventDefault()}
+}
 function syncA(){[...$('acards').children].forEach((b,i)=>b.classList.toggle('sel',ARENAS[i].k===arenaPick))}
 ARENAS.forEach(a=>{
  const b=document.createElement('div');b.className='ac';
@@ -626,9 +692,9 @@ ARENAS.forEach(a=>{
 syncA();sync();
 
 document.querySelectorAll('#menu .mode').forEach(b=>b.onclick=()=>b.dataset.m==='story'?startStory():openSel(b.dataset.m));
-$('go').onclick=()=>{if(selStage===1){if(mode==='arcade'){arcadeStart();return}selStage=2;updSel();return}openArena()};
+$('go').onclick=()=>{if(isLk(CH[selStage===2?pick2:pick])){snd('blok');return}if(selStage===1){if(mode==='arcade'){arcadeStart();return}selStage=2;updSel();return}openArena()};
 $('bk').onclick=()=>{if(selStage===2){selStage=1;updSel()}else goMenu()};
-$('rnd').onclick=()=>{let e;do e=Math.random()*CH.length|0;while(e===pick);pick2=e;sync();openArena()};
+$('rnd').onclick=()=>{const pool=VIS.filter(i=>i!==pick&&!isLk(CH[i]));pick2=pool[Math.random()*pool.length|0];sync();openArena()};
 $('ago').onclick=begin;
 $('arnd').onclick=()=>{arenaPick=ARENAS[Math.random()*ARENAS.length|0].k;syncA();begin()};
 $('abk').onclick=()=>{selStage=2;hideAll();$('sel').classList.remove('off');scene='sel';updSel()};
@@ -658,6 +724,7 @@ addEventListener('keydown',e=>{
  if(scene==='splash'){endSplash();e.preventDefault();return}
  if(scene==='intro'){if(e.key==='Enter'||e.key===' '){enter();e.preventDefault()}return}
  if(scene==='vs'){vsGo();e.preventDefault();return}
+ if(scene==='sel'){selKey(e);return}
  if(scene!=='fight')return;
  const key=nk(e);
  if(key==='p'||key==='Escape'){togglePause();e.preventDefault();return}
