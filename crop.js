@@ -44,111 +44,111 @@ const CROP_ALL = {
 const CROP_CH = {
 
   'HARIMAU': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+    stance : { l: .03,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
     walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+    punch  : { l: .05,   r: -.01, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .06,   r: .05, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.12, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .24, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
   'ADLI': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+      stance : { l: .03,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
     walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+    punch  : { l: .05,   r: -.01, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .06,   r: .05, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.20, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .26, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
   'ZAMBRI': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+    stance : { l: .04,   r: -.04, t: 0, b: 0, ox: 0, oy: 0 },
+    walk   : { l: .08,   r: -.04, t: 0, b: 0, ox: 0, oy: 0 },
+    punch  : { l: .05,   r: -.06, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .10,   r: .07, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.18, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .26, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
   'RANDY': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+    stance : { l: .04,   r: -.04, t: 0, b: 0, ox: 0, oy: 0 },
+    walk   : { l: -.001,   r: -.04, t: 0, b: 0, ox: 0, oy: 0 },
+    punch  : { l: .05,   r: -.06, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .10,   r: .07, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: -.02,   r: -.18, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .26, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
   'TOK BAHAR': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+     stance : { l: .03,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
     walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+    punch  : { l: .05,   r: -.01, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .06,   r: .05, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.12, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .15, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
   'YUSUF': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+     stance : { l: .03,   r: -.04, t: 0, b: 0, ox: 0, oy: 0 },
+    walk   : { l: .10,   r: 0, t: 0, b: .11, ox: 0, oy: 0 },
+    punch  : { l: .05,   r: -.02, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .075,   r: -.07, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: .08,   r: -.12, t: -.030, b: 0, ox: 0, oy: 0 },
+    win    : { l: .26, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
   'SAM': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+     stance : { l: .03,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
     walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+    punch  : { l: .05,   r: -.08, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .2,   r: .05, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.22, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .26, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
   'BELANG': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+  stance : { l: .03,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
     walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+    punch  : { l: .05,   r: -.01, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .06,   r: .05, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.12, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .12, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
   'ISMAIL': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: .1,  r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+     stance : { l: .03,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+    walk   : { l: .04,   r: 0, t: 0, b: .05, ox: 0, oy: 0 },
+    punch  : { l: .05,   r: -.01, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .06,   r: .05, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.12, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .22, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
   'JALAK HITAM': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+      stance : { l: .03,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+    walk   : { l: .1,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+    punch  : { l: .05,   r: -.01, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .06,   r: .05, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.12, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .26, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
   'IBRAHIM': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+     stance : { l: .04,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+    walk   : { l: .08,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+    punch  : { l: .05,   r: -.01, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .06,   r: .05, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.12, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .22, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
   'ASKAR': {
-    stance : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    walk   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    punch  : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    kick   : { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    special: { l: 0,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
-    win    : { l: .28, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+     stance : { l: .03,   r: -.08, t: 0, b: 0, ox: 0, oy: 0 },
+    walk   : { l: .15,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+    punch  : { l: .05,   r: -.01, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .06,   r: .05, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.12, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .26, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   }
 };
 
