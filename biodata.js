@@ -2,14 +2,29 @@
    Dimuat SEBELUM skrip utama:  <script src="biodata.js"></script>
    Isi BIO untuk tambah umur / tinggi / kisah. Medan kosong tidak dipaparkan. */
 
-const SD={HARIMAU:'Bola api besar',ADLI:'Bola ribut laju',ZAMBRI:'Dua nafas naga',RANDY:'Terjah kilat','TOK BAHAR':'Hujan 3 peluru',ASKAR:'Tembakan 3 das',YUSUF:'Bola tenaga',SAM:'Bola tenaga',BELANG:'Bola tenaga'};
+const SD = {
+  HARIMAU: 'PUAK TARING KELAM',
+  ADLI: 'PUAK SILAT WAJA',
+  ZAMBRI: 'REBELLION',
+  RANDY: 'REBELLION',
+  'TOK BAHAR': 'PUAK SILAT WAJA',
+  ASKAR: 'REBELLION SPECIAL UNIT',
+  YUSUF: 'TAEKWONDO SENTOSA CLUB',
+  SAM: 'UNIVERSITI AZULIA CENTRE',
+  BELANG: 'PUAK TARING KELAM',
+  SOMCHAI: 'THAILAND TOMOI FIGHTER',
+  NORHAKIMI: 'MALAYSIAN SILAT FIGHTER',
+  RYUUSEI: 'LAST NINJA IN JAPAN',
+  ISMAIL: 'REBELLION',
+  'JALAK HITAM': 'REBELLION'
+};
 
 const ENDS={HARIMAU:'Harimau mempertahankan gelaran juara. Tiada siapa lagi yang berani mencabar cakar apinya.',
  ADLI:'Adli membuktikan ilmu silat Tok Bahar tidak sia-sia. Namanya tersebar sehingga ke seberang Akalem.',
- ZAMBRI:'Zambri berdiri sebagai juara. Naga di dadanya akhirnya tenang .',
- RANDY:'Randy mengaalahkan semua yang menghalangnya, dia masih memburu kejuaraan.',
+ ZAMBRI:'Zambri berdiri sebagai juara. Naga di dadanya akhirnya tenang.',
+ RANDY:'Randy mengalahkan semua yang menghalangnya, dia masih memburu kejuaraan.',
  'TOK BAHAR':'Tok Bahar tersenyum. Sang guru masih belum tertanding walaupun usia semakin lanjut.',
- ASKAR:'Askar Rebellion mengibarkan benderanya.Mungkin naik pangkat mungkin tidak.',
+ ASKAR:'Askar Rebellion mengibarkan benderanya. Mungkin naik pangkat mungkin tidak.',
  YUSUF:'Yusuf berdiri sebagai juara.',ISMAIL:'Lagenda masih berbisa',SAM:'Sam berdiri sebagai juara.',BELANG:'Belang berdiri sebagai juara.'};
 
 /* contoh: BIO.ADLI={umur:'17',tinggi:'170 cm',kisah:'...'} */
@@ -66,7 +81,15 @@ function bioInit(){
  '.card.lk{opacity:.5}';
  document.head.appendChild(st);
 
- const m=$('menu'),ic={solo:'🥊',mp:'👥',story:'📖',arcade:'🕹️',train:'🎯',biodata:'📜'},mg=document.createElement('div');
+const m=$('menu'),ic={
+  solo:'🥊',
+  mp:'👥',
+  story:'📖',
+  arcade:'🕹️',
+  train:'🎯',
+  biodata:'📜',
+  blueprint:'🧬'
+},mg=document.createElement('div');
  mg.className='mg';
  m.querySelectorAll('.mode').forEach(b=>{b.dataset.i=ic[b.dataset.m]||'';mg.appendChild(b)});
  const bb=mg.querySelector('[data-m=biodata]');bb.innerHTML='BIODATA<small>Profil semua watak</small>';bb.onclick=openBio;
