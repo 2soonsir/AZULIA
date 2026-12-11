@@ -142,6 +142,42 @@ const CROP_CH = {
     win    : { l: .22, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
   },
 
+ 'SOMCHAI': {
+     stance : { l: .04,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+    walk   : { l: .08,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+    punch  : { l: .05,   r: -.04, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .09,   r: .05, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.12, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .22, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+  },
+
+ 'RYUUSEI': {
+     stance : { l: .08,   r: -.08, t: 0, b: 0, ox: 0, oy: 0 },
+    walk   : { l: .08,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
+    punch  : { l: .05,   r: -.08, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .15,   r: -.05, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.12, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .22, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+  },
+
+ 'NORHAKIMI': {
+ stance : { l: .11,   r: -.06, t: 0, b: 0, ox: 0, oy: 0 },
+    walk   : { l: .12,   r: -.06, t: 0, b: 0, ox: 0, oy: 0 },
+    punch  : { l: .05,   r: -.08, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .21,   r: -.04, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: 0,   r: -.22, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .26, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+  },
+
+'JALAK HITAM FINAL ': {
+ stance : { l: .5,   r: -.06, t: 0, b: 0, ox: 0, oy: 0 },
+    walk   : { l: .12,   r: -.06, t: 0, b: 0, ox: 0, oy: 0 },
+    punch  : { l: .05,   r: -.1, t: 0, b: 0, ox: 0, oy: 0 },
+    kick   : { l: .3,   r: -.08, t: 0, b: 0, ox: 0, oy: 0 },
+    special: { l: .02,   r: -.22, t: 0, b: 0, ox: 0, oy: 0 },
+    win    : { l: .26, r: 0, t: 0, b: 0, ox: 0, oy: 0 }
+  },
+
   'ASKAR': {
      stance : { l: .03,   r: -.08, t: 0, b: 0, ox: 0, oy: 0 },
     walk   : { l: .15,   r: 0, t: 0, b: 0, ox: 0, oy: 0 },
