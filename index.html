@@ -177,7 +177,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <script>
 const $=id=>document.getElementById(id),cv=$('c'),g=cv.getContext('2d'),W=320,H=180,GY=152;
 g.imageSmoothingEnabled=false;
-let AC,mute=false,bgm,proj=[],decs=[],pops=[],spTxt={l:0};
+let AC,mute=false,bgm,proj=[],decs=[],clns=[],pops=[],spTxt={l:0};
 /* BUNYI SENDIRI (kesan): letak data URI audio di sini, cth FILES.kena='data:audio/mpeg;base64,....'
    Kunci: lompat, ayun, kena, blok, api, ko, mula */
 const FILES={};
@@ -280,8 +280,8 @@ const CH=[
 {n:'NORHAKIMI',secret:1,unlock:1,sn:'Silat Fist ',fc:'#ffffff',s:'The Silat Warrior',sp:1.8,dm:1.2,hp:110,p:{sk:'#b07a4a',gi:'#1b1b1b',bt:'#ff7a1a',hr:'#ff7a1a',bd:'#ffffff'}},
 {n:'ASKAR',sn:'Rebelion Strike',fc:'#ff5a3a',s:'Weak Warrior',sp:1.6,dm:1,hp:100,p:{sk:'#c68642',gi:'#5a1020',bt:'#222',hr:'#222',bd:'#c0172b'}},
 /* FINAL FORM: fail gambar adlifinal.png / adlifinal1.png, jalakhitamfinal.png / jalakhitamfinal1.png. base = watak asal (guna tetapan crop yang sama) */
-{n:'ADLI FINAL',base:'ADLI',fin:1,secret:1,unlock:3,sn:'Blue Pulse X',fc:'#9be0ff',s:'The Chosen Heir (Final)',sp:2.3,dm:1.15,hp:120,p:{sk:'#f1c9a0',gi:'#1f4fc0',bt:'#ffffff',hr:'#ffe27a',bd:'#ffd23f'}},
-{n:'JALAK HITAM FINAL',base:'JALAK HITAM',fin:1,secret:1,unlock:3,sn:'Dark Nova X',fc:'#c77dff',s:'Rebellion Master (Final)',sp:2,dm:1.35,hp:140,p:{sk:'#b07a4a',gi:'#2a0a3a',bt:'#c77dff',hr:'#c77dff',bd:'#ffffff'}}];
+{n:'ADLI FINAL',base:'ADLI',fin:1,secret:1,unlock:3,sn:'Rantai Denyutan',fc:'#9be0ff',s:'The Chosen Heir (Final)',sp:2.3,dm:1.15,hp:120,p:{sk:'#f1c9a0',gi:'#1f4fc0',bt:'#ffffff',hr:'#ffe27a',bd:'#ffd23f'}},
+{n:'JALAK HITAM FINAL',base:'JALAK HITAM',fin:1,secret:1,unlock:3,sn:'Bayangan Rebellion',fc:'#c77dff',s:'Rebellion Master (Final)',sp:2,dm:1.35,hp:140,p:{sk:'#b07a4a',gi:'#2a0a3a',bt:'#c77dff',hr:'#c77dff',bd:'#ffffff'}}];
 if(typeof SD==='object')CH.forEach(c=>{if(c.base&&!SD[c.n])SD[c.n]=SD[c.base]||c.sn});
 /* Fail gambar: <nama>.png = dalam pertarungan, <nama>1.png = skrin pilih watak (cth adli.png, adli1.png, tokbahar1.png).
    ht = tinggi watak dalam pertarungan (sama untuk semua = sama tinggi). */
@@ -388,7 +388,7 @@ function step(f,o,i){
   const sp=f.c.sp*.9;
   if(i.l){f.x-=sp;f.vxm=-1}if(i.r){f.x+=sp;f.vxm=1}
   if(i.j&&f.g){f.vy=-8;f.g=false;snd('lompat')}
-  if(i.s&&f.en>=50){f.en-=50;f.atk=ATK.s;f.at=0;f.done=true;f.sh=false;snd('api');showSp(f)}else if(i.p||i.k){f.atk=i.p?ATK.p:ATK.k;f.at=0;f.done=false;snd('ayun')}
+  const ec=f.c.fin?100:50;if(i.s&&f.en>=ec){f.en-=ec;f.atk=ATK.s;f.at=0;f.done=true;f.sh=false;snd('api');showSp(f)}else if(i.p||i.k){f.atk=i.p?ATK.p:ATK.k;f.at=0;f.done=false;snd('ayun')}
  }
  f.vy+=.5;f.y+=f.vy;if(f.y>=GY){f.y=GY;f.vy=0;f.g=true}
  if(f.slam&&f.g){ /* musuh mendarat selepas hentakan Yusuf: gelombang kejut */
@@ -471,13 +471,68 @@ function spec(f,o){
     PF(o.x,o.y-14,'#fff',14);shake=10;
    }}
  }
- else if(n==='ADLI FINAL'){ /* dua denyutan biru besar */
-  if(a<10&&a%3===0)PF(f.x+fc*12,f.y-24,'#9be0ff',3);
-  if(a===10||a===16)P({vx:fc*6.5,r:8,d:13,kb:4});
+ else if(n==='ADLI FINAL'){ /* ULTI Rantai Denyutan: flash step -> 5 pukulan + denyutan kecil -> letupan biru tolak musuh ke dinding */
+  const uc=a===1?(f.uc=0):++f.uc;
+  if(uc>=11&&uc<31)f.at=12; /* kekalkan pose */
+  if(o.ko&&uc>=9){f.at=ATK.s.n+1}
+  else{
+   if(uc===2)pops.push({x:f.x-40,y:f.y-58,l:46,t:'RANTAI DENYUTAN!',c:'#9be0ff'});
+   if(uc<9&&uc%2===0)PF(f.x+fc*10,f.y-22,'#9be0ff',3);
+   if(uc===9){ /* flash step ke sebelah musuh */
+    const sg=o.x>=f.x?1:-1,x0=f.x;f.x=Math.max(14,Math.min(W-14,o.x-sg*22));f.face=sg;
+    for(let q=0;q<=10;q++){const t=q/10;parts.push({x:x0+(f.x-x0)*t,y:f.y-22,vx:0,vy:0,l:12+q,c:q%2?'#9be0ff':'#fff',ng:1})}
+    PF(x0,f.y-22,'#9be0ff',10);PF(f.x,f.y-22,'#fff',10);
+   }
+   if(uc>=11&&uc<=23&&(uc-11)%3===0&&!o.ko){ /* pukulan 1-5 */
+    const fx=f.face;
+    hit(f,o,Math.round(3.5*f.c.dm),fx*.5,10,2,false);
+    for(let q=0;q<10;q++){const an=q*.628;parts.push({x:f.x+fx*16,y:f.y-22,vx:Math.cos(an)*1.9,vy:Math.sin(an)*1.9,l:12,c:q%2?'#9be0ff':'#fff',z:3,ng:1})} /* denyutan kecil */
+    shake=Math.max(shake,2);
+   }
+   if(uc>=12&&uc<=26&&!o.ko&&!o.bs)o.hs=Math.max(o.hs,3); /* musuh tersangkut dalam rantai */
+   if(uc===27){ /* letupan biru */
+    tfFlash=8;shake=14;
+    for(let q=0;q<34;q++){const an=q*.185,sp=1.5+(q%3);parts.push({x:o.x,y:o.y-22,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,l:26,c:q%2?'#9be0ff':'#fff',z:q%4?2:3,ng:1})}
+    hit(f,o,Math.round(12*f.c.dm),0,30,8,true);
+    if(!o.bs){o.kb=0;o.fly=f.face*9;o.y-=6;o.g=false;o.hs=Math.max(o.hs,40);o.atk=null}
+   }
+   if(uc>=31)f.at=ATK.s.n+1;
+  }
  }
- else if(n==='JALAK HITAM FINAL'){ /* nova gelap: pancaran lebih besar */
-  if(a<8)PF(f.x+fc*14,f.y-24,'#c77dff',3);
-  if(a===8){shake=6;P({vx:fc*8,r:13,d:26,kb:9,beam:1,sx:f.x+fc*18})}
+ else if(n==='JALAK HITAM FINAL'){ /* ULTI Bayangan Rebellion: 3 bayangan serang dari depan, belakang dan atas, Jalak tutup dengan pukulan penamat */
+  const uc=a===1?(f.uc=0):++f.uc;
+  if(uc>=11&&uc<28)f.at=12; /* kekalkan pose */
+  if(o.ko&&uc>=8){f.at=ATK.s.n+1;clns.forEach(c=>{if(c.o===f)c.l=Math.min(c.l,6)})}
+  else{
+   if(uc===1)pops.push({x:f.x-44,y:f.y-58,l:46,t:'BAYANGAN REBELLION!',c:'#c77dff'});
+   if(uc<8&&uc%2===0)PF(f.x,f.y-22,'#c77dff',3);
+   if(uc===8){ /* panggil tiga bayangan */
+    shake=4;const {trail,...sn}=f,base={...sn,inv:0,atk:null,at:0,hs:0,flash:0,vxm:0,blk:false,ko:false};
+    [[0,o.face*24,0,o.face*58,0,13],[1,-o.face*24,0,-o.face*58,0,15],[2,0,-46,0,-110,17]].forEach(([k,dx,dy,sdx,sdy,st])=>{
+     const cx=Math.max(14,Math.min(W-14,o.x+sdx));
+     clns.push({o:f,k,dx,dy,sdx,sdy,t0:st-10,d:0,l:32,x:cx,y:Math.min(GY,o.y+sdy),face:fc,snap:{...base}});
+     for(let q=0;q<10;q++){const an=Math.random()*6.28,r=Math.random()*1.6;parts.push({x:cx,y:Math.min(GY,o.y+sdy)-22,vx:Math.cos(an)*r,vy:Math.sin(an)*r-.4,l:22,c:q%3?'#8a4fc0':'#d9d2e6',z:4,ng:1})}
+    });
+   }
+   if((uc===13||uc===15||uc===17)&&!o.ko){ /* serangan bayangan: depan, belakang, atas */
+    const c=clns.find(q=>q.o===f&&q.k===(uc-13)/2);
+    hit(f,o,Math.round(6*f.c.dm),(c?Math.sign(o.x-c.x):0)*1.5,14,3,false);
+    PF(o.x,o.y-24,'#c77dff',8);PF(o.x,o.y-24,'#fff',4);
+   }
+   if(uc>=14&&uc<=25&&!o.ko&&!o.bs)o.hs=Math.max(o.hs,3); /* musuh terkepung */
+   if(uc===21){ /* Jalak muncul di sebelah musuh */
+    const sg=o.x>=f.x?1:-1;PF(f.x,f.y-22,'#c77dff',10);
+    f.x=Math.max(14,Math.min(W-14,o.x-sg*22));f.face=sg;PF(f.x,f.y-22,'#fff',12);
+   }
+   if(uc===23){ /* pukulan penamat */
+    clns.forEach(c=>{if(c.o===f)c.l=Math.min(c.l,6)});
+    shake=12;hit(f,o,Math.round(14*f.c.dm),f.face*7,30,9,true);
+    if(!o.ko&&!o.bs){o.vy=-4.5;o.g=false}
+    for(let q=0;q<30;q++){const an=Math.random()*6.28,sp=1+Math.random()*3;parts.push({x:o.x,y:o.y-22,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-1,l:26,c:q%2?'#c77dff':'#fff',z:q%4?2:3})}
+    pops.push({x:o.x-26,y:o.y-64,l:44,t:'REBELLION!',c:'#c77dff'});
+   }
+   if(uc>=27)f.at=ATK.s.n+1;
+  }
  }
  else if(n==='YUSUF'){ /* Sky Dragon: terjah -> kejar ke udara -> 2 pukulan -> hentakan ke bawah + gelombang kejut */
   if(a===1)f.yc=-1;
@@ -519,7 +574,7 @@ function ai(f,o){
  if(o.atk&&o.atk!==ATK.s&&ad<42&&f.g&&!f.atk&&Math.random()<.05*lv){f.ai.b=22;i.b=1;return i}
  if(ad>26){d>0?i.r=1:i.l=1}else if(ad<14&&Math.random()<.05){d>0?i.l=1:i.r=1}
  if(ad<30&&f.ai.c<=0&&Math.random()<.05*lv){Math.random()<.5?i.p=1:i.k=1;f.ai.c=28}
- if(Math.random()<.007)i.j=1;if(f.en>=50&&ad>45&&ad<150&&Math.random()<.03)i.s=1;
+ if(Math.random()<.007)i.j=1;if(f.en>=(f.c.fin?100:50)&&ad>45&&ad<150&&Math.random()<.03)i.s=1;
  return i;
 }
 
@@ -534,7 +589,7 @@ function togglePause(){if(scene==='fight'&&P1)setPause(!paused)}
 
 function goMenu(){
  playBgm(MUSIK_MENU); /* lagu menu loop */
- P1=P2=null;proj=[];decs=[];parts=[];pops=[];slow=0;zm=1;resetKeys();setPause(false);
+ P1=P2=null;proj=[];decs=[];clns=[];parts=[];pops=[];slow=0;zm=1;resetKeys();setPause(false);
  hideAll();$('pz').classList.add('off');$('menu').classList.remove('off');scene='menu';
 }
 function updSel(){
@@ -579,7 +634,7 @@ function startRound(){
   if(mode==='arcade'){P2.ai.lv*=1+.08*arc.i;if(arc.i===arc.order.length-1){P2.ai.lv*=1.25;P2.hp=P2.mhp=Math.round(P2.mhp*1.3)}}}
  if(mode==='story')storyRoundSetup();
  document.querySelector('#pad [data-k=s]').classList.toggle('dis',mode==='story'&&!storyCanSpecial());
- parts=[];proj=[];decs=[];pops=[];spTxt={l:0};tfFlash=0;freeze=0;slow=0;zm=1;resetKeys();setPause(false);
+ parts=[];proj=[];decs=[];clns=[];pops=[];spTxt={l:0};tfFlash=0;freeze=0;slow=0;zm=1;resetKeys();setPause(false);
  timer=3600;bannerT=110;fin=false;roundMsg='';
  snd('mula');scene='fight';
  hideAll();$('pz').classList.remove('off');
@@ -656,6 +711,12 @@ function tick(){
    pops.push({x:d.x-12,y:d.y-46,l:34,t:'POOF! TIPU',c:'#c77dff'});
   }}
  decs=decs.filter(d=>d.l>0);
+ for(const c of clns){c.d++;c.l--;const e=c.o===P1?P2:P1,k=c.d>=c.t0?Math.min(1,(c.d-c.t0)/1.5):0,
+  ex=Math.max(14,Math.min(W-14,e.x+c.dx)),ey=e.y+c.dy,sx=Math.max(14,Math.min(W-14,e.x+c.sdx)),sy=e.y+c.sdy;
+  c.x=sx+(ex-sx)*k;c.y=Math.min(GY,sy+(ey-sy)*k);c.face=c.k===2?c.o.face:(e.x>=c.x?1:-1);
+  if(c.d>=c.t0){c.snap.atk=ATK.p;c.snap.at=6}
+  if(c.d%2===0)parts.push({x:c.x+(Math.random()*10-5),y:c.y-6-Math.random()*20,vx:0,vy:-.8,l:10,c:Math.random()<.5?'#8a4fc0':'#3a1a55',z:3,ng:1})}
+ clns=clns.filter(c=>c.l>0);
  const dx=P2.x-P1.x;
  if(Math.abs(dx)<14&&P1.g&&P2.g&&!P1.ko&&!P2.ko){const m=(14-Math.abs(dx))/2*Math.sign(dx||1);P1.x-=m;P2.x+=m}
  for(const q of parts){q.x+=q.vx;q.y+=q.vy;if(!q.ng)q.vy+=.2;q.l--}parts=parts.filter(q=>q.l>0);
@@ -687,6 +748,7 @@ function render(){if(scene==='intro')drawIntro();
  const s=shake>0?Math.round((Math.random()*2-1)*shake):0;
  g.save();g.translate(s,0);
  for(const d of decs){g.globalAlpha=(d.l<10?d.l/10:.65)*((d.l&2)?1:.8);drawF(g,{...d.snap,inv:0},d.x,d.y,d.face);g.globalAlpha=1}
+ for(const c of clns){g.globalAlpha=(c.l<8?c.l/8:.8)*((c.d&2)?1:.85);drawF(g,{...c.snap,inv:0},c.x,c.y,c.face);g.globalAlpha=1}
  for(const f of[P1,P2]){if(!f.trail||f.ko||f.inv||f.hs>0)continue;
   [[3,.42],[6,.28],[9,.15]].forEach(([k,al])=>{const h=f.trail[f.trail.length-1-k];
    if(h&&(Math.abs(h.x-f.x)>2||Math.abs(h.y-f.y)>2)){g.globalAlpha=al;drawF(g,{...h,flash:0,inv:0},h.x,h.y,h.face);g.globalAlpha=1}})}
@@ -708,7 +770,7 @@ function render(){if(scene==='intro')drawIntro();
   if(q.card){const w=1+Math.abs(Math.round(Math.sin(q.x*.5)*3)),tx=Math.round(q.vx*3);g.globalAlpha=.45;g.fillStyle='#ffe14a';g.fillRect(Math.min(X,X-tx),Y-1,Math.abs(tx),2);g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(X-w,Y-4,w*2,8);if(w>1){g.fillStyle='#ff3b4a';g.fillRect(X-1,Y-2,2,4)}continue}
   if(q.beam){const sg=Math.sign(q.vx)||1,L=Math.min(Math.abs(q.x-q.sx),90),x0=sg>0?X-L:X;g.globalAlpha=.6;g.fillStyle='#6fd0ff';g.fillRect(x0,Y-r,L,r*2);g.globalAlpha=1;g.fillStyle='#fff';g.fillRect(x0,Y-r/2,L,r);g.fillStyle='#6fd0ff';g.fillRect(X-r,Y-r-2,r*2,r*2+4);g.fillStyle='#fff';g.fillRect(X-r/2,Y-r/2,r,r);continue}
   g.fillStyle=q.o.c.fc;g.globalAlpha=.4;g.fillRect(Math.round(q.x-q.vx*5)-r+2,Math.round(q.y-q.vy*5)-r+2,r*2-4,r*2-4);g.globalAlpha=1;g.fillRect(X-r,Y-r,r*2,r*2);g.fillStyle='#fff';g.fillRect(X-r/2,Y-r/2,r,r)}
- [[P1,10,0],[P2,190,1]].forEach(([f,x,r])=>{if(f===P1&&mode==='story'&&!storyCanSpecial())return;const w=Math.round(120*f.en/100);g.fillStyle='#000';g.fillRect(x-2,19,124,6);g.fillStyle=f.en>=50?'#5ad7ff':'#2c5a7a';g.fillRect(r?x+120-w:x,20,w,4)});
+ [[P1,10,0],[P2,190,1]].forEach(([f,x,r])=>{if(f===P1&&mode==='story'&&!storyCanSpecial())return;const w=Math.round(120*f.en/100);g.fillStyle='#000';g.fillRect(x-2,19,124,6);g.fillStyle=f.en>=(f.c.fin?100:50)?'#5ad7ff':'#2c5a7a';g.fillRect(r?x+120-w:x,20,w,4)});
  [[P1,10,0],[P2,190,1]].forEach(([f,x,r])=>{if(!tfOK(f)||f.ko)return;
   const full=f.tf>=100,w=Math.round(120*(f.tf||0)/100);
   g.fillStyle='#000';g.fillRect(x-2,170,124,8);
