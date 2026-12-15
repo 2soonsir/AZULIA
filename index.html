@@ -283,7 +283,7 @@ const CH=[
 {n:'ADLI FINAL',base:'ADLI',fin:1,spd:1.15,secret:1,unlock:3,sn:'Rantai Denyutan',fc:'#9be0ff',s:'The Chosen Heir (Final)',sp:2.3,dm:1.15,hp:120,p:{sk:'#f1c9a0',gi:'#1f4fc0',bt:'#ffffff',hr:'#ffe27a',bd:'#ffd23f'}},
 {n:'JALAK HITAM FINAL',base:'JALAK HITAM',fin:1,spd:1.15,secret:1,unlock:3,sn:'Bayangan Rebellion',fc:'#c77dff',s:'Rebellion Master (Final)',sp:2,dm:1.35,hp:140,p:{sk:'#b07a4a',gi:'#2a0a3a',bt:'#c77dff',hr:'#c77dff',bd:'#ffffff'}},
 /* MR BLACK: fail gambar mrblack.png (pertarungan) dan mrblack1.png (skrin pilih watak); tetapan crop dalam crop.js */
-{n:'MR BLACK',ult:1,spd:1,sn:'Lampu Padam',fc:'#d9d9ff',s:'The Man in Black',sp:1.7,dm:1.25,hp:105,p:{sk:'#c68642',gi:'#0b0b0b',bt:'#111111',hr:'#1b1b1b',bd:'#ffffff'}}];
+{n:'MR BLACK',ult:1,spd:.8,sn:'Lampu Padam',fc:'#d9d9ff',s:'The Man in Black',sp:1.7,dm:1.25,hp:105,p:{sk:'#c68642',gi:'#0b0b0b',bt:'#111111',hr:'#1b1b1b',bd:'#ffffff'}}];
 if(typeof SD==='object')CH.forEach(c=>{if(!SD[c.n])SD[c.n]=(c.base&&SD[c.base])||c.sn});
 /* Fail gambar: <nama>.png = dalam pertarungan, <nama>1.png = skrin pilih watak (cth adli.png, adli1.png, tokbahar1.png).
    ht = tinggi watak dalam pertarungan (sama untuk semua = sama tinggi). */
@@ -306,7 +306,7 @@ const TFMAP={'ADLI':'ADLI FINAL','ADLI FINAL':'ADLI','JALAK HITAM':'JALAK HITAM 
 const EN_PASS=.02,EN_HIT=5,EN_HIT_B=2,EN_TAKE=3,EN_TAKE_B=1; /* tenaga special: isi sendiri / bila memukul / bila terkena (biasa, bila di-block) */
 const SP_DMG=1.4; /* pengganda damage special (sebab hanya boleh sekali setiap round); watak boleh ubah dengan spd */
 let spPj=0; /* 1 semasa gelung projektil: semua projektil datang dari special */
-const enCost=f=>(f.c.fin||f.c.ult)?100:50; /* final form & ulti: tenaga penuh */
+const enCost=f=>f.c.cost||50; /* kos special: 50 untuk semua (boleh ubah dengan cost pada watak) */
 const canSp=f=>f.en>=enCost(f)&&!f.ud; /* SEMUA watak: special sekali sahaja setiap round (ud = sudah digunakan) */
 const TF_RATE=.045; /* isi bar sendiri setiap bingkai (kira-kira 37 saat penuh) */
 let tfFlash=0;
