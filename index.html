@@ -91,6 +91,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .vsp{flex:1;min-width:0}
 .vsp canvas{width:min(100%,150px);aspect-ratio:160/220;display:block;margin:0 auto}
 .vsp .pn{font-weight:700;font-size:16px;color:var(--hot);margin-top:4px}
+.vq{font-size:12px;font-style:italic;color:#ffe9a8;margin-top:6px;min-height:3em;padding:0 4px}
+#vtag{font-size:12px;font-weight:700;color:#ffcf4a;text-align:center;white-space:pre-line;max-width:44ch;letter-spacing:.5px}
 #vl{animation:inL .45s ease-out}#vr{animation:inR .45s ease-out}
 .vsbig{font-size:44px;font-weight:700;color:#ffcf4a;text-shadow:3px 3px 0 #c0172b,6px 6px 0 #000;animation:vsp .9s ease-out both}
 @keyframes inL{from{transform:translateX(-130%)}to{transform:none}}
@@ -131,6 +133,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <button class="btn mode" data-m="mp">MULTIPLAYER<small>Lawan kawan anda sendiri</small></button>
   <button class="btn mode" data-m="story">CERITA<small>Kalahkan semua lawan, ikut jalan cerita</small></button>
   <button class="btn mode" data-m="arcade">ARCADE<small>Lawan semua watak, tewaskan bos</small></button>
+  <button class="btn mode" data-m="daily">CABARAN HARIAN<small>Syarat baru setiap hari, menang untuk dapat gelaran</small></button>
   <button class="btn mode" data-m="train">LATIHAN<small>Cuba spesial dan combo tanpa tekanan</small></button>
   <button class="btn mode" data-m="biodata">BIODATA<small>Profil semua watak</small></button>
   <button class="btn mode" data-m="blueprint">BLUEPRINT<small></small></button>
@@ -167,10 +170,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <div id="vsx" class="ov off" role="button" aria-label="Mula pertarungan">
   <div id="vsr">
-    <div class="vsp" id="vl"><canvas id="vc1" width="160" height="220"></canvas><div class="pn" id="vn1"></div></div>
+    <div class="vsp" id="vl"><canvas id="vc1" width="160" height="220"></canvas><div class="pn" id="vn1"></div><div class="vq" id="vq1"></div></div>
     <div class="vsbig">VS</div>
-    <div class="vsp" id="vr"><canvas id="vc2" width="160" height="220"></canvas><div class="pn" id="vn2"></div></div>
+    <div class="vsp" id="vr"><canvas id="vc2" width="160" height="220"></canvas><div class="pn" id="vn2"></div><div class="vq" id="vq2"></div></div>
   </div>
+  <div id="vtag"></div>
   <div class="skip">Tekan untuk mula</div>
 </div>
 
@@ -358,12 +362,13 @@ function drawF(c,f,x,y,face,sc=1){
 
 function hit(a,t,dmg,kb,stun,fz,big){
  if(a.atk===ATK.s||spPj)dmg=Math.round(dmg*(a.c.spd!==undefined?a.c.spd:SP_DMG)); /* damage special */
+ if(a.rv&&t.rv)dmg=Math.ceil(dmg*1.1); /* persaingan: +10% */
  const bl=t.blk&&!t.ko;
  if(mode==='story')dmg=storyHitMod(a,t,dmg);
  if(!bl&&a.cbT>0)dmg=Math.max(1,Math.round(dmg*Math.max(.6,1-.08*a.cb))); /* kurang damage pada pukulan berantai */
  if(!bl){a.cb=a.cbT>0?a.cb+1:1;a.cbT=45}
  if(bl){dmg=Math.max(1,Math.round(dmg*.2));stun=6;kb*=.5;fz=2}
- t.hp-=dmg;
+ t.hp-=dmg;if(mode==='daily'&&t===P1)dst.taken+=dmg;
  if(!bl){a.tf=Math.min(100,(a.tf||0)+dmg*.6);t.tf=Math.min(100,(t.tf||0)+dmg*.4)}
  if(mode==='story')storyClamp(t);
  if(mode==='train')t.hp=t.mhp; /* latihan: HP tak habis */
@@ -699,7 +704,7 @@ const T=s=>s.replace(/\{lawan\}/g,CH[oppIdx].n).replace(/\{hero\}/g,CH[pick].n);
 function hideAll(){['splash','intro','menu','sel','arena','vsx','end','ps'].forEach(k=>$(k).classList.add('off'))}
 function resetKeys(){for(const k in keys1)keys1[k]=0;for(const k in keys2)keys2[k]=0}
 function setBtns(list){const b=$('eb');b.innerHTML='';list.forEach(([t,fn,alt])=>{const x=document.createElement('button');x.className='btn'+(alt?' alt':'');x.textContent=t;x.onclick=fn;b.appendChild(x)})}
-function showPanel(h,p,btns){hideAll();$('pz').classList.add('off');$('eh').textContent=h;$('ep').textContent=p;setBtns(btns);$('end').classList.remove('off')}
+function showPanel(h,p,btns){hideAll();$('pz').classList.add('off');$('eh').textContent=h;$('ep').textContent=p;$('ep').style.whiteSpace=p.indexOf('\n')>=0?'pre-line':'';setBtns(btns);$('end').classList.remove('off')}
 function setPause(v){paused=v;$('ps').classList.toggle('off',!v);$('pd').style.display=mode==='train'?'':'none'}
 function togglePause(){if(scene==='fight'&&P1)setPause(!paused)}
 
@@ -711,7 +716,7 @@ function goMenu(){
 function updSel(){
  const s2=selStage===2;
  $('st').textContent=mode==='mp'?(s2?'Pemain 2: pilih pahlawan':'Pemain 1: pilih pahlawan'):(s2?(mode==='train'?'Pilih Sasaran Latihan':'Pilih Musuh Anda'):'Pilih Pahlawan Anda');
- $('go').textContent=s2?'Pilih Arena':(mode==='arcade'?'Mula Arcade':'Seterusnya');
+ $('go').textContent=s2?'Pilih Arena':(mode==='arcade'?'Mula Arcade':mode==='daily'?'Mula Cabaran':'Seterusnya');
  $('rnd').style.display=((mode==='solo'||mode==='train')&&s2)?'':'none';
  $('hint').innerHTML='Kursor: A D / ← → / ↑ ↓ · J atau Enter pilih · K atau Esc kembali<br>'+(mode==='mp'
   ?'Dalam game — P1: A D gerak, W lompat, S tahan, F tumbuk, G tendang, H spesial.<br>P2: ← → gerak, ↑ lompat, ↓ tahan, J tumbuk, K tendang, L spesial.'
@@ -723,7 +728,7 @@ function openArena(){hideAll();$('arena').classList.remove('off');scene='arena';
 
 /* Padanan baharu: lawan & latar dipilih sekali. Mod cerita: lawan/latar ikut story.js */
 function begin(){
- wins=[0,0];round=1;need=2;
+ wins=[0,0];round=1;need=(mode==='daily'&&dailyCh().id==='one')?1:2;if(mode==='daily')dailyReset();
  if(mode!=='story')oppIdx=pick2;
  curBg=mode==='story'?storyBg():mode==='arcade'?ARENAS[Math.random()*ARENAS.length|0].k:arenaPick;
  playBgm(curBg+'.mp3'); /* lagu arena: nama arena + .mp3, loop sehingga padanan tamat */
@@ -738,9 +743,16 @@ function showVS(){
  drawPort($('vc1').getContext('2d'),CH[pick],160,220,false,3);
  drawPort($('vc2').getContext('2d'),CH[oppIdx],160,220,false,3);
  $('vn1').textContent=CH[pick].n;$('vn2').textContent=CH[oppIdx].n;
+ const rv=rivalActive(),dtl=dsLoad(),eqT=DCH.find(c=>c.id===dtl.e);
+ $('vq1').textContent=rv?'“'+rv.l1+'”':'';$('vq2').textContent=rv?'“'+rv.l2+'”':'';
+ $('vn1').style.color=eqT?eqT.color:'';
+ let tg=[];if(eqT)tg.push('Gelaran: '+eqT.title);
+ if(rv)tg.push('PERSAINGAN: '+rv.tag+'\n+20 tenaga awal dan +10% damage sesama mereka');
+ if(mode==='daily')tg.push('CABARAN HARIAN: '+dailyCh().name+'\n'+dailyCh().desc);
+ $('vtag').textContent=tg.join('\n');
  $('vc1').style.transform=VS_FLIP.l?'scaleX(-1)':'';$('vc2').style.transform=VS_FLIP.r?'scaleX(-1)':'';
  $('vsx').classList.remove('off');snd('mula');
- clearTimeout(vsT);vsT=setTimeout(vsGo,2600);
+ clearTimeout(vsT);vsT=setTimeout(vsGo,(rv||mode==='daily')?4800:2600);
 }
 function vsGo(){if(scene!=='vs')return;clearTimeout(vsT);startRound()}
 $('vsx').onclick=vsGo;
@@ -749,7 +761,9 @@ function startRound(){
  if(P2.ai){P2.ai.lv=DIFFS[di][1];
   if(mode==='arcade'){P2.ai.lv*=1+.08*arc.i;if(arc.i===arc.order.length-1){P2.ai.lv*=1.25;P2.hp=P2.mhp=Math.round(P2.mhp*1.3)}}}
  if(mode==='story')storyRoundSetup();
- document.querySelector('#pad [data-k=s]').classList.toggle('dis',mode==='story'&&!storyCanSpecial());
+ if(rivalActive()){P1.rv=P2.rv=1;P1.en=Math.min(100,P1.en+20);P2.en=Math.min(100,P2.en+20)} /* semangat persaingan */
+ if(mode==='daily')dailyMods();
+ document.querySelector('#pad [data-k=s]').classList.toggle('dis',(mode==='story'&&!storyCanSpecial())||(mode==='daily'&&dailyCh().id==='nosp'));
  parts=[];proj=[];decs=[];clns=[];fires=[];dk={a:0,on:0,fl:0,x:160,y:100};pops=[];spTxt={l:0};tfFlash=0;freeze=0;slow=0;zm=1;resetKeys();setPause(false);
  timer=3600;bannerT=110;fin=false;roundMsg='';
  snd('mula');scene='fight';
@@ -766,6 +780,7 @@ function showEnd(){
  const w=wins[0]>wins[1]?1:wins[0]<wins[1]?-1:0,sk=' ('+wins[0]+'-'+wins[1]+')',on=CH[oppIdx].n;
  if(mode==='story'){storyEnd(w,sk,on);return}
  if(mode==='arcade'){arcadeEnd(w,sk,on);return}
+ if(mode==='daily'){dailyEnd(w,sk,on);return}
  if(mode==='mp'){
   showPanel(w>0?'PEMAIN 1 MENANG!':w<0?'PEMAIN 2 MENANG!':'SERI',
    CH[pick].n+' lawan '+on+sk+'.',
@@ -775,6 +790,90 @@ function showEnd(){
    w>0?'Kamu tewaskan '+on+sk+'.':w<0?on+' terlalu kuat'+sk+'. Cuba lagi!':'Kedua-duanya sama kuat'+sk+'.',
    [['Lawan lagi?',begin],['Pilih watak lain',()=>openSel('solo'),true],['Menu utama',goMenu,true]]);
  }
+}
+
+/* ===== PERSAINGAN WATAK: dialog di skrin VS + bonus kecil (+20 tenaga awal, +10% damage sesama mereka). Final form ikut watak asal ===== */
+const RIVALS=[
+ {a:'HARIMAU',b:'BELANG',tag:'Raja Rimba',la:'Hanya ada satu harimau yang berkuasa di sini!',lb:'Harimau tua patut beri laluan kepada yang muda.'},
+ {a:'ADLI',b:'JALAK HITAM',tag:'Waris dan Pemberontak',la:'Takhta ini hak aku sejak azali.',lb:'Takhta itu akan aku rampas dengan tangan sendiri.'},
+ {a:'IBRAHIM',b:'SOMCHAI',tag:'Dua Harimau',la:'Tumbukan Muay Thai tak cukup untuk menumbangkan aku.',lb:'Kita tengok harimau mana yang benar-benar liar.'},
+ {a:'RYUUSEI',b:'SAM',tag:'Bayang dan Tipu Daya',la:'Silap mata kau tak boleh menipu bayang.',lb:'Pandang betul-betul. Mungkin aku dah hilang.'},
+ {a:'YUSUF',b:'TOK BAHAR',tag:'Langit dan Hujan',la:'Naga langit tak gentar dengan sedikit hujan.',lb:'Hujan murka akan memadam semangat kau.'},
+ {a:'ZAMBRI',b:'ISMAIL',tag:'Kuasa Mentah',la:'Tinju aku boleh hancurkan gunung.',lb:'Gunung pun bergegar bila aku hentak tanah.'},
+ {a:'NORHAKIMI',b:'ASKAR',tag:'Silat dan Pemberontakan',la:'Silat tak mengenal gentar.',lb:'Aku bangkit melawan, dan aku tak akan berundur.'},
+ {a:'RANDY',b:'MR BLACK',tag:'Bayangan Hitam',la:'Aku lebih laju daripada bayang kau.',lb:'Cuba. Kau akan lihat gelap yang sebenar.'}];
+const baseN=i=>CH[i].base||CH[i].n;
+function rivalFor(i1,i2){
+ const x=baseN(i1),y=baseN(i2);
+ for(const r of RIVALS){
+  if(r.a===x&&r.b===y)return{tag:r.tag,l1:r.la,l2:r.lb};
+  if(r.a===y&&r.b===x)return{tag:r.tag,l1:r.lb,l2:r.la};
+ }
+ return null;
+}
+const rivalActive=()=>(mode==='story'||mode==='train')?null:rivalFor(pick,oppIdx);
+
+/* ===== CABARAN HARIAN: syarat baharu setiap hari (ikut tarikh), menang & penuhi syarat untuk dapat gelaran. Disimpan dalam localStorage ===== */
+const DCH=[
+ {id:'nobk',name:'Tanpa Block',desc:'Menang tanpa menekan block sekali pun.',title:'Tanpa Perisai',color:'#ff9a5a',chk:()=>dst.blkF===0?{ok:1}:{msg:'Kamu menggunakan block.'}},
+ {id:'nosp',name:'Tanpa Special',desc:'Special dikunci. Menang dengan pukulan dan tendangan sahaja.',title:'Penumbuk Tulen',color:'#ffd27a',chk:()=>({ok:1})},
+ {id:'fast',name:'Kilat',desc:'Menang dalam masa kurang 45 saat pertarungan.',title:'Kilat Sambar',color:'#8ae1ff',chk:()=>dst.frames<=2700?{ok:1}:{msg:'Masa pertarungan '+Math.ceil(dst.frames/60)+' saat (had 45).'}},
+ {id:'tough',name:'Kebal',desc:'Menang dengan kehilangan tak lebih 40% HP.',title:'Dinding Besi',color:'#b0c4d8',chk:()=>dst.taken<=CH[pick].hp*.4?{ok:1}:{msg:'Kamu kehilangan terlalu banyak HP.'}},
+ {id:'glass',name:'Kaca',desc:'HP kamu hanya 40% dan HP musuh 70%. Menang!',title:'Berani Mati',color:'#ff6b8b',chk:()=>({ok:1})},
+ {id:'giant',name:'Gergasi',desc:'HP musuh 180%. Tumbangkan gergasi itu.',title:'Pemburu Gergasi',color:'#9be08a',chk:()=>({ok:1})},
+ {id:'combo',name:'Rantai Kombo',desc:'Capai kombo 6 pukulan dan menang.',title:'Raja Kombo',color:'#c77dff',chk:()=>dst.maxCb>=6?{ok:1}:{msg:'Kombo terbaik hanya '+dst.maxCb+' pukulan (perlu 6).'}},
+ {id:'one',name:'Satu Nyawa',desc:'Hanya satu round. Kalah sekali, gagal.',title:'Satu Nyawa',color:'#ffffff',chk:()=>({ok:1})}];
+let dst={blkF:0,taken:0,maxCb:0,frames:0};
+const dailyReset=()=>{dst={blkF:0,taken:0,maxCb:0,frames:0}};
+const dkey=(off=0)=>{const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dhash=k=>[...k].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const dailyInfo=()=>{const k=dkey(),h=dhash(k);return{key:k,h,ci:h%DCH.length}};
+const dailyCh=()=>DCH[dailyInfo().ci];
+const dsLoad=()=>{const base={d:{},t:[],e:'',s:0,l:''};try{return Object.assign(base,JSON.parse(localStorage.getItem('azulia_daily')||'{}'))}catch(e){return base}};
+const dsSave=o=>{try{localStorage.setItem('azulia_daily',JSON.stringify(o))}catch(e){}};
+function dailyInput(k){return dailyCh().id==='nosp'?{...k,s:0}:k}
+function dailyMods(){
+ const id=dailyCh().id;
+ if(id==='glass'){P1.hp=P1.mhp=Math.round(P1.mhp*.4);P2.hp=P2.mhp=Math.round(P2.mhp*.7)}
+ if(id==='giant'){P2.hp=P2.mhp=Math.round(P2.mhp*1.8)}
+}
+function dailyLive(){
+ const c=dailyCh(),R='#ff5a5a',Y='#ffcf4a',G='#8ae18a';
+ switch(c.id){
+  case'nobk':return dst.blkF>0?['GAGAL: ada block',R]:['TANPA BLOCK',Y];
+  case'fast':{const t=Math.ceil(dst.frames/60);return[(t>45?'LEWAT ':'MASA ')+t+'/45s',t>45?R:Y]}
+  case'tough':{const p=Math.round(dst.taken/Math.max(1,P1.mhp)*100);return['KENA '+p+'% / 40%',p>40?R:Y]}
+  case'combo':return['KOMBO '+dst.maxCb+'/6',dst.maxCb>=6?G:Y];
+  default:return[c.name.toUpperCase(),Y];
+ }
+}
+function openDaily(){
+ mode='daily';const ds=dsLoad(),dc=dailyCh(),done=!!ds.d[dkey()],eq=DCH.find(c=>c.id===ds.e);
+ showPanel('CABARAN HARIAN',
+  'Hari ini: '+dc.name+'\n'+dc.desc+'\nGanjaran: gelaran “'+dc.title+'”\n\n'+(done?'Status: SELESAI hari ini ✓':'Status: belum selesai')+'\nRentetan hari: '+ds.s+'  ·  Gelaran: '+ds.t.length+'/'+DCH.length,
+  [[done?'Main lagi':'Mula',()=>openSel('daily')],['Gelaran: '+(eq?eq.title:'tiada')+' (tukar)',cycleTitle,true],['Menu utama',goMenu,true]]);
+}
+function cycleTitle(){
+ const ds=dsLoad(),own=['',...ds.t],i=own.indexOf(ds.e);
+ ds.e=own[(i+1)%own.length];dsSave(ds);openDaily();
+}
+function dailyStart(){
+ mode='daily';const d=dailyInfo(),pool=CH.map((c,i)=>i).filter(i=>i!==pick&&!CH[i].fin);
+ pick2=pool[d.h%pool.length];arenaPick=ARENAS[d.h%ARENAS.length].k;
+ begin();
+}
+function dailyEnd(w,sk,on){
+ const dc=dailyCh(),r=dc.chk(),retry=['Cuba lagi',begin],menu=['Menu utama',goMenu,true];
+ if(w>0&&r.ok){
+  const ds=dsLoad(),k=dkey(),first=!ds.d[k];let msg='Kamu tewaskan '+on+sk+' dan memenuhi syarat.';
+  if(first){
+   ds.s=(ds.l===dkey(-1))?ds.s+1:1;ds.l=k;ds.d[k]=1;
+   if(ds.t.indexOf(dc.id)<0){ds.t.push(dc.id);if(!ds.e)ds.e=dc.id;msg+='\nGelaran baru: “'+dc.title+'”!'}
+   msg+='\nRentetan: '+ds.s+' hari.';dsSave(ds);
+  }else msg+='\nCabaran hari ini sudah diselesaikan.';
+  showPanel('CABARAN SELESAI!',msg,[['Menu utama',goMenu],['Main lagi',begin,true]]);
+ }else if(w>0)showPanel('SYARAT GAGAL','Kamu menang, tapi syarat tak dipenuhi.\n'+r.msg,[retry,menu]);
+ else showPanel(w<0?'KALAH':'SERI',w<0?on+' terlalu kuat'+sk+'. Cuba lagi!':'Kedua-duanya sama kuat'+sk+'.',[retry,menu]);
 }
 
 /* ===== ARCADE: lawan semua watak lain secara berturut, watak terakhir = bos. Teks tamat: lihat ENDS dalam biodata.js ===== */
@@ -798,8 +897,9 @@ function tick(){
  if(!P1||paused)return;
  if(bannerT>0){bannerT--;return}
  if(freeze>0){freeze--;return} /* hit stop */
- const e1=fin?{}:(mode==='story'?storyInput(keys1):keys1),e2=fin?{}:(mode==='mp'?keys2:(mode==='train'&&tdum<2?(tdum?{b:1}:{}):ai(P2,P1)));
+ const e1=fin?{}:(mode==='story'?storyInput(keys1):mode==='daily'?dailyInput(keys1):keys1),e2=fin?{}:(mode==='mp'?keys2:(mode==='train'&&tdum<2?(tdum?{b:1}:{}):ai(P2,P1)));
  step(P1,P2,e1);step(P2,P1,e2);
+ if(mode==='daily'){dst.frames++;if(P1.blk)dst.blkF++;dst.maxCb=Math.max(dst.maxCb,P1.cb||0)}
  for(const f of[P1,P2])if(f.c.n.startsWith('JALAK HITAM')){ /* rekod bayangan (afterimage) */
   const {trail,...snap}=f;(f.trail=trail||[]).push(snap);if(f.trail.length>14)f.trail.shift()}
  for(const k of[keys1,keys2])k.p=k.k=k.j=k.s=0;
@@ -940,6 +1040,7 @@ function render(){if(scene==='intro')drawIntro();
  if(spTxt.l>0){g.font='bold 10px monospace';g.textAlign='center';g.fillStyle=spTxt.c;g.fillText(spTxt.t,Math.max(50,Math.min(270,spTxt.x)),60)}
  g.font='12px Arial';g.fillStyle='#fff';g.textAlign='left';g.fillText((mode==='mp'?'P1 ':'')+P1.c.n,10,35);g.textAlign='right';g.fillText((mode==='mp'?'P2 ':'')+P2.c.n,310,35);
  g.textAlign='center';g.font='bold 12px monospace';g.fillText(mode==='train'?'∞':Math.ceil(timer/60),160,16);
+ if(mode==='daily'&&P1){const lv=dailyLive();g.font='bold 7px monospace';g.fillStyle='#000';g.fillText(lv[0],161,27);g.fillStyle=lv[1];g.fillText(lv[0],160,26)}
  pips();
  for(const [f,x,al] of[[P1,10,'left'],[P2,310,'right']])if(f.cb>=2&&f.cbT>0){g.textAlign=al;g.font='bold '+Math.min(22,10+f.cb*2)+'px monospace';g.fillStyle='#000';g.fillText(f.cb+' HIT!',x+1,61);g.fillStyle=f.cb>=4?'#ff7a1a':'#ffcf4a';g.fillText(f.cb+' HIT!',x,60)}
  g.textAlign='center';
@@ -1060,8 +1161,8 @@ ARENAS.forEach(a=>{
 });
 syncA();sync();
 
-document.querySelectorAll('#menu .mode').forEach(b=>b.onclick=()=>b.dataset.m==='story'?startStory():openSel(b.dataset.m));
-$('go').onclick=()=>{if(isLk(CH[selStage===2?pick2:pick])){snd('blok');return}if(selStage===1){if(mode==='arcade'){arcadeStart();return}selStage=2;updSel();return}openArena()};
+document.querySelectorAll('#menu .mode').forEach(b=>b.onclick=()=>b.dataset.m==='story'?startStory():b.dataset.m==='daily'?openDaily():openSel(b.dataset.m));
+$('go').onclick=()=>{if(isLk(CH[selStage===2?pick2:pick])){snd('blok');return}if(selStage===1){if(mode==='arcade'){arcadeStart();return}if(mode==='daily'){dailyStart();return}selStage=2;updSel();return}openArena()};
 $('bk').onclick=()=>{if(selStage===2){selStage=1;updSel()}else goMenu()};
 $('rnd').onclick=()=>{const pool=VIS.filter(i=>i!==pick&&!isLk(CH[i]));pick2=pool[Math.random()*pool.length|0];sync();openArena()};
 $('ago').onclick=begin;
