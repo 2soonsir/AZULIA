@@ -92,6 +92,18 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .vsp canvas{width:min(100%,150px);aspect-ratio:160/220;display:block;margin:0 auto}
 .vsp .pn{font-weight:700;font-size:16px;color:var(--hot);margin-top:4px}
 .vq{font-size:12px;font-style:italic;color:#ffe9a8;margin-top:6px;min-height:3em;padding:0 4px}
+#tnt{font-size:13px;color:#ffe9a8;max-width:44ch;white-space:pre-line}
+#tnb{display:flex;gap:8px;align-items:stretch;max-width:100%;overflow-x:auto;padding:6px 2px;touch-action:pan-x pan-y}
+.tc{display:flex;flex-direction:column;gap:4px;min-width:100px;flex:0 0 auto}
+.th{font-size:9px;opacity:.7;text-align:center;letter-spacing:.5px}
+.tcm{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:5px}
+.tm{border:1px solid rgba(255,255,255,.25);border-radius:6px;background:rgba(0,0,0,.35);font-size:10px}
+.tm.me{border-color:#ffcf4a;box-shadow:0 0 0 1px rgba(255,207,74,.35)}
+.tl{display:flex;justify-content:space-between;gap:4px;padding:2px 5px}
+.tl+.tl{border-top:1px solid rgba(255,255,255,.12)}
+.tl span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70px}
+.tl.w{font-weight:700;color:#fff}.tl.l{opacity:.4}.tl.me span:first-child{color:#ffcf4a}
+#tne{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #vtag{font-size:12px;font-weight:700;color:#ffcf4a;text-align:center;white-space:pre-line;max-width:44ch;letter-spacing:.5px}
 #vl{animation:inL .45s ease-out}#vr{animation:inR .45s ease-out}
 .vsbig{font-size:44px;font-weight:700;color:#ffcf4a;text-shadow:3px 3px 0 #c0172b,6px 6px 0 #000;animation:vsp .9s ease-out both}
@@ -134,6 +146,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <button class="btn mode" data-m="story">CERITA<small>Kalahkan semua lawan, ikut jalan cerita</small></button>
   <button class="btn mode" data-m="arcade">ARCADE<small>Lawan semua watak, tewaskan bos</small></button>
   <button class="btn mode" data-m="daily">CABARAN HARIAN<small>Syarat baru setiap hari, menang untuk dapat gelaran</small></button>
+  <button class="btn mode" data-m="tourney">TURNAMEN<small>16 pemain, kalah tersingkir, jadi juara</small></button>
   <button class="btn mode" data-m="train">LATIHAN<small>Cuba spesial dan combo tanpa tekanan</small></button>
   <button class="btn mode" data-m="biodata">BIODATA<small>Profil semua watak</small></button>
   <button class="btn mode" data-m="blueprint">BLUEPRINT<small></small></button>
@@ -161,6 +174,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div id="end" class="ov off">
   <h1 id="eh"></h1><p id="ep"></p>
   <div id="eb"></div>
+</div>
+
+<div id="tn" class="ov off">
+  <h1 id="tnh"></h1><div id="tnt"></div>
+  <div id="tnb"></div>
+  <div id="tne"></div>
 </div>
 
 <div id="ps" class="ov off">
@@ -701,7 +720,7 @@ function ai(f,o){
 
 /* ===== Aliran skrin ===== */
 const T=s=>s.replace(/\{lawan\}/g,CH[oppIdx].n).replace(/\{hero\}/g,CH[pick].n);
-function hideAll(){['splash','intro','menu','sel','arena','vsx','end','ps'].forEach(k=>$(k).classList.add('off'))}
+function hideAll(){['splash','intro','menu','sel','arena','vsx','end','ps','tn'].forEach(k=>$(k).classList.add('off'))}
 function resetKeys(){for(const k in keys1)keys1[k]=0;for(const k in keys2)keys2[k]=0}
 function setBtns(list){const b=$('eb');b.innerHTML='';list.forEach(([t,fn,alt])=>{const x=document.createElement('button');x.className='btn'+(alt?' alt':'');x.textContent=t;x.onclick=fn;b.appendChild(x)})}
 function showPanel(h,p,btns){hideAll();$('pz').classList.add('off');$('eh').textContent=h;$('ep').textContent=p;$('ep').style.whiteSpace=p.indexOf('\n')>=0?'pre-line':'';setBtns(btns);$('end').classList.remove('off')}
@@ -716,7 +735,7 @@ function goMenu(){
 function updSel(){
  const s2=selStage===2;
  $('st').textContent=mode==='mp'?(s2?'Pemain 2: pilih pahlawan':'Pemain 1: pilih pahlawan'):(s2?(mode==='train'?'Pilih Sasaran Latihan':'Pilih Musuh Anda'):'Pilih Pahlawan Anda');
- $('go').textContent=s2?'Pilih Arena':(mode==='arcade'?'Mula Arcade':mode==='daily'?'Mula Cabaran':'Seterusnya');
+ $('go').textContent=s2?'Pilih Arena':(mode==='arcade'?'Mula Arcade':mode==='daily'?'Mula Cabaran':mode==='tourney'?'Mula Turnamen':'Seterusnya');
  $('rnd').style.display=((mode==='solo'||mode==='train')&&s2)?'':'none';
  $('hint').innerHTML='Kursor: A D / ← → / ↑ ↓ · J atau Enter pilih · K atau Esc kembali<br>'+(mode==='mp'
   ?'Dalam game — P1: A D gerak, W lompat, S tahan, F tumbuk, G tendang, H spesial.<br>P2: ← → gerak, ↑ lompat, ↓ tahan, J tumbuk, K tendang, L spesial.'
@@ -743,7 +762,7 @@ function showVS(){
  drawPort($('vc1').getContext('2d'),CH[pick],160,220,false,3);
  drawPort($('vc2').getContext('2d'),CH[oppIdx],160,220,false,3);
  $('vn1').textContent=CH[pick].n;$('vn2').textContent=CH[oppIdx].n;
- const rv=rivalActive(),dtl=dsLoad(),eqT=DCH.find(c=>c.id===dtl.e);
+ const rv=rivalActive(),dtl=dsLoad(),eqT=titleOf(dtl.e);
  $('vq1').textContent=rv?'“'+rv.l1+'”':'';$('vq2').textContent=rv?'“'+rv.l2+'”':'';
  $('vn1').style.color=eqT?eqT.color:'';
  let tg=[];if(eqT)tg.push('Gelaran: '+eqT.title);
@@ -758,7 +777,7 @@ function vsGo(){if(scene!=='vs')return;clearTimeout(vsT);startRound()}
 $('vsx').onclick=vsGo;
 function startRound(){
  P1=mk(pick,80,1,false);P2=mk(oppIdx,240,-1,mode!=='mp');
- if(P2.ai){P2.ai.lv=DIFFS[di][1];
+ if(P2.ai){P2.ai.lv=DIFFS[di][1];if(mode==='tourney')P2.ai.lv*=1+.06*TN.r;
   if(mode==='arcade'){P2.ai.lv*=1+.08*arc.i;if(arc.i===arc.order.length-1){P2.ai.lv*=1.25;P2.hp=P2.mhp=Math.round(P2.mhp*1.3)}}}
  if(mode==='story')storyRoundSetup();
  if(rivalActive()){P1.rv=P2.rv=1;P1.en=Math.min(100,P1.en+20);P2.en=Math.min(100,P2.en+20)} /* semangat persaingan */
@@ -781,6 +800,7 @@ function showEnd(){
  if(mode==='story'){storyEnd(w,sk,on);return}
  if(mode==='arcade'){arcadeEnd(w,sk,on);return}
  if(mode==='daily'){dailyEnd(w,sk,on);return}
+ if(mode==='tourney'){tourneyEnd(w,sk,on);return}
  if(mode==='mp'){
   showPanel(w>0?'PEMAIN 1 MENANG!':w<0?'PEMAIN 2 MENANG!':'SERI',
    CH[pick].n+' lawan '+on+sk+'.',
@@ -848,9 +868,9 @@ function dailyLive(){
  }
 }
 function openDaily(){
- mode='daily';const ds=dsLoad(),dc=dailyCh(),done=!!ds.d[dkey()],eq=DCH.find(c=>c.id===ds.e);
+ mode='daily';const ds=dsLoad(),dc=dailyCh(),done=!!ds.d[dkey()],eq=titleOf(ds.e);
  showPanel('CABARAN HARIAN',
-  'Hari ini: '+dc.name+'\n'+dc.desc+'\nGanjaran: gelaran “'+dc.title+'”\n\n'+(done?'Status: SELESAI hari ini ✓':'Status: belum selesai')+'\nRentetan hari: '+ds.s+'  ·  Gelaran: '+ds.t.length+'/'+DCH.length,
+  'Hari ini: '+dc.name+'\n'+dc.desc+'\nGanjaran: gelaran “'+dc.title+'”\n\n'+(done?'Status: SELESAI hari ini ✓':'Status: belum selesai')+'\nRentetan hari: '+ds.s+'  ·  Gelaran: '+ds.t.length+'/'+(DCH.length+TEX.length),
   [[done?'Main lagi':'Mula',()=>openSel('daily')],['Gelaran: '+(eq?eq.title:'tiada')+' (tukar)',cycleTitle,true],['Menu utama',goMenu,true]]);
 }
 function cycleTitle(){
@@ -874,6 +894,95 @@ function dailyEnd(w,sk,on){
   showPanel('CABARAN SELESAI!',msg,[['Menu utama',goMenu],['Main lagi',begin,true]]);
  }else if(w>0)showPanel('SYARAT GAGAL','Kamu menang, tapi syarat tak dipenuhi.\n'+r.msg,[retry,menu]);
  else showPanel(w<0?'KALAH':'SERI',w<0?on+' terlalu kuat'+sk+'. Cuba lagi!':'Kedua-duanya sama kuat'+sk+'.',[retry,menu]);
+}
+
+/* ===== TURNAMEN: 16 pemain (semua watak asas), kalah tersingkir. Perlawanan lain disimulasi ikut kekuatan watak ===== */
+const TN_NAMES=['PUSINGAN 16','SEPEREMPAT','SEPARUH AKHIR','AKHIR'];
+const TEX=[{id:'champ',title:'Juara Azulia',color:'#ffd700'},{id:'flawless',title:'Juara Tanpa Cela',color:'#fff3a0'}];
+const titleOf=id=>DCH.find(c=>c.id===id)||TEX.find(c=>c.id===id);
+let TN=null;
+const tnRate=i=>{const c=CH[i];return c.hp*c.dm*Math.pow(.8+.12*c.sp,2)*Math.pow(c.spd||SP_DMG,.3)}; /* kekuatan anggaran */
+function tnSim(m){
+ const ra=tnRate(m.a),rb=tnRate(m.b),p=ra/(ra+rb);let sa=0,sb=0; /* p = peluang menang satu round */
+ while(sa<2&&sb<2){Math.random()<p?sa++:sb++}
+ m.sa=sa;m.sb=sb;m.w=sa>sb?m.a:m.b;
+}
+const tnPM=()=>TN.rounds[TN.r].find(m=>m.a===TN.me||m.b===TN.me);
+const tnSimRound=()=>TN.rounds[TN.r].forEach(m=>{if(m.w<0)tnSim(m)});
+function tnNext(){
+ const R=TN.rounds[TN.r],nx=[];
+ for(let i=0;i<R.length;i+=2)nx.push({a:R[i].w,b:R[i+1].w,w:-1,sa:0,sb:0});
+ TN.rounds.push(nx);TN.r++;
+}
+function tnRender(){
+ const b=$('tnb'),sizes=[8,4,2,1];b.innerHTML='';
+ for(let r=0;r<4;r++){
+  const col=document.createElement('div'),th=document.createElement('div'),mc=document.createElement('div');
+  col.className='tc';th.className='th';th.textContent=TN_NAMES[r];mc.className='tcm';
+  for(let i=0;i<sizes[r];i++){
+   const m=TN.rounds[r]&&TN.rounds[r][i],box=document.createElement('div');
+   box.className='tm'+((m&&(m.a===TN.me||m.b===TN.me)&&r===TN.r&&!TN.done&&m.w<0)?' me':'');
+   [['a','sa'],['b','sb']].forEach(([k,sk])=>{
+    const ln=document.createElement('div'),idx=m?m[k]:-1,n=document.createElement('span'),sc=document.createElement('span');
+    ln.className='tl'+(m&&m.w>=0?(m.w===idx?' w':' l'):'')+(idx===TN.me?' me':'');
+    n.textContent=idx>=0?CH[idx].n:'?';sc.textContent=(m&&m.w>=0)?m[sk]:'';
+    ln.appendChild(n);ln.appendChild(sc);box.appendChild(ln);
+   });
+   mc.appendChild(box);
+  }
+  col.appendChild(th);col.appendChild(mc);b.appendChild(col);
+ }
+ b.scrollLeft=Math.max(0,TN.r*108-20);
+}
+function tnShow(h,t,btns){
+ hideAll();$('pz').classList.add('off');scene='tourney';
+ $('tnh').textContent=h;$('tnt').textContent=t;tnRender();
+ const e=$('tne');e.innerHTML='';
+ btns.forEach(([l,fn,alt])=>{const x=document.createElement('button');x.className='btn'+(alt?' alt':'');x.textContent=l;x.onclick=fn;e.appendChild(x)});
+ $('tn').classList.remove('off');
+}
+function tourneyStart(){
+ mode='tourney';
+ const me=CH.findIndex(c=>c.n===baseN(pick));
+ const pool=CH.map((c,i)=>i).filter(i=>!CH[i].fin&&i!==me).sort(()=>Math.random()-.5).slice(0,15);
+ pool.push(me);pool.sort(()=>Math.random()-.5);
+ const R1=[];for(let i=0;i<pool.length-1;i+=2)R1.push({a:pool[i],b:pool[i+1],w:-1,sa:0,sb:0});
+ TN={me,rounds:[R1],r:0,lost:0,done:false};
+ const m=tnPM();
+ tnShow('TURNAMEN 16 PEMAIN','Menang empat perlawanan untuk jadi juara.\n'+TN_NAMES[0]+': lawan '+CH[m.a===me?m.b:m.a].n+'.',[['Lawan!',tnFight],['Keluar',goMenu,true]]);
+}
+function tnFight(){
+ mode='tourney';const m=tnPM();
+ pick2=m.a===TN.me?m.b:m.a;arenaPick=ARENAS[Math.random()*ARENAS.length|0].k;
+ begin();
+}
+function tnChampion(){
+ const ds=dsLoad();let msg='';
+ const add=id=>{if(ds.t.indexOf(id)<0){ds.t.push(id);if(!ds.e)ds.e=id;msg+='\nGelaran baru: “'+titleOf(id).title+'”!'}};
+ add('champ');if(TN.lost===0)add('flawless');
+ dsSave(ds);
+ let n=1;try{n=(+localStorage.getItem('azulia_tour')||0)+1;localStorage.setItem('azulia_tour',n)}catch(e){}
+ return{msg,n};
+}
+function tourneyEnd(w,sk,on){
+ if(w===0){showPanel('SERI','Seri tak dibenarkan dalam turnamen.\nPerlawanan diulang.',[['Ulang',begin],['Keluar',goMenu,true]]);return}
+ const m=tnPM(),mine=m.a===TN.me;
+ m.sa=mine?wins[0]:wins[1];m.sb=mine?wins[1]:wins[0];m.w=w>0?TN.me:(mine?m.b:m.a);
+ TN.lost+=wins[1];tnSimRound();
+ if(w>0){
+  if(TN.r<3){
+   tnNext();const nm=tnPM();
+   tnShow('MENANG!','Kamu tewaskan '+on+sk+'.\n'+TN_NAMES[TN.r]+': lawan '+CH[nm.a===TN.me?nm.b:nm.a].n+'.',[['Lawan!',tnFight],['Keluar',goMenu,true]]);
+  }else{
+   TN.done=true;const c=tnChampion();
+   tnShow('JUARA TURNAMEN!','Kamu tewaskan '+on+sk+' dan menjadi juara!\nRound dikalahkan: '+TN.lost+'  ·  Kejuaraan ke-'+c.n+c.msg,[['Menu utama',goMenu],['Turnamen baharu',tourneyStart,true]]);
+  }
+ }else{
+  const er=TN_NAMES[TN.r];
+  while(TN.r<3){tnNext();tnSimRound()}
+  TN.done=true;
+  tnShow('TERSINGKIR',on+' menewaskan kamu'+sk+' pada '+er+'.\nJuara turnamen: '+CH[TN.rounds[3][0].w].n+'.',[['Turnamen baharu',tourneyStart],['Menu utama',goMenu,true]]);
+ }
 }
 
 /* ===== ARCADE: lawan semua watak lain secara berturut, watak terakhir = bos. Teks tamat: lihat ENDS dalam biodata.js ===== */
@@ -1041,6 +1150,7 @@ function render(){if(scene==='intro')drawIntro();
  g.font='12px Arial';g.fillStyle='#fff';g.textAlign='left';g.fillText((mode==='mp'?'P1 ':'')+P1.c.n,10,35);g.textAlign='right';g.fillText((mode==='mp'?'P2 ':'')+P2.c.n,310,35);
  g.textAlign='center';g.font='bold 12px monospace';g.fillText(mode==='train'?'∞':Math.ceil(timer/60),160,16);
  if(mode==='daily'&&P1){const lv=dailyLive();g.font='bold 7px monospace';g.fillStyle='#000';g.fillText(lv[0],161,27);g.fillStyle=lv[1];g.fillText(lv[0],160,26)}
+ if(mode==='tourney'&&TN){g.font='bold 7px monospace';g.fillStyle='#000';g.fillText(TN_NAMES[TN.r],161,27);g.fillStyle='#ffcf4a';g.fillText(TN_NAMES[TN.r],160,26)}
  pips();
  for(const [f,x,al] of[[P1,10,'left'],[P2,310,'right']])if(f.cb>=2&&f.cbT>0){g.textAlign=al;g.font='bold '+Math.min(22,10+f.cb*2)+'px monospace';g.fillStyle='#000';g.fillText(f.cb+' HIT!',x+1,61);g.fillStyle=f.cb>=4?'#ff7a1a':'#ffcf4a';g.fillText(f.cb+' HIT!',x,60)}
  g.textAlign='center';
@@ -1162,7 +1272,7 @@ ARENAS.forEach(a=>{
 syncA();sync();
 
 document.querySelectorAll('#menu .mode').forEach(b=>b.onclick=()=>b.dataset.m==='story'?startStory():b.dataset.m==='daily'?openDaily():openSel(b.dataset.m));
-$('go').onclick=()=>{if(isLk(CH[selStage===2?pick2:pick])){snd('blok');return}if(selStage===1){if(mode==='arcade'){arcadeStart();return}if(mode==='daily'){dailyStart();return}selStage=2;updSel();return}openArena()};
+$('go').onclick=()=>{if(isLk(CH[selStage===2?pick2:pick])){snd('blok');return}if(selStage===1){if(mode==='arcade'){arcadeStart();return}if(mode==='daily'){dailyStart();return}if(mode==='tourney'){tourneyStart();return}selStage=2;updSel();return}openArena()};
 $('bk').onclick=()=>{if(selStage===2){selStage=1;updSel()}else goMenu()};
 $('rnd').onclick=()=>{const pool=VIS.filter(i=>i!==pick&&!isLk(CH[i]));pick2=pool[Math.random()*pool.length|0];sync();openArena()};
 $('ago').onclick=begin;
