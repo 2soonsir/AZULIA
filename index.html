@@ -392,7 +392,7 @@ function hit(a,t,dmg,kb,stun,fz,big){
  if(mode==='story')storyClamp(t);
  if(mode==='train')t.hp=t.mhp; /* latihan: HP tak habis */
  if(a.atk!==ATK.s)a.en=Math.min(100,a.en+(bl?EN_HIT_B:EN_HIT));t.en=Math.min(100,t.en+(bl?EN_TAKE_B:EN_TAKE)); /* pukulan dalam special sendiri tak menambah tenaga */
- t.hs=stun;t.kb=kb;t.bs=bl;t.atk=null;t.flash=bl?0:6;
+ t.ds=0;t.hs=stun;t.kb=kb;t.bs=bl;t.atk=null;t.flash=bl?0:6;
  shake=bl?1:(big?5:3);freeze=Math.max(freeze,fz);
  snd(bl?'blok':'kena');
  const n=bl?6:10;
@@ -415,6 +415,10 @@ function step(f,o,i){
    if(!f.ko){f.hs=Math.max(f.hs,26);f.hp=Math.max(1,f.hp-6)}
   }
  }
+ /* DASH: tekan arah dua kali dengan cepat (pemain sahaja). Randy lebih jauh */
+ if(!f.ai){for(const [k,d] of [['l',-1],['r',1]]){const on=!!i[k];
+   if(on&&!f['p'+k]){if(f.t-(f['t'+k]??-99)<=14&&f.t>(f.dcd||0)&&f.g&&!f.atk&&f.hs<=0&&!f.ko&&!i.b){f.ds=f.c.n==='RANDY'?9:8;f.dd=d;f.dcd=f.t+28;snd('ayun')}f['t'+k]=f.t}
+   f['p'+k]=on}}
  if(f.ko){f.vy+=.5;f.y=Math.min(GY,f.y+f.vy);f.x+=f.kb;f.kb*=.9;return}
  if(f.hs>0){f.hs--;f.x+=f.kb;f.kb*=.85;if(f.bs&&i.b&&f.g)f.blk=true}
  else if(f.atk){
@@ -428,9 +432,11 @@ function step(f,o,i){
   if(i.s&&f.tf>=100&&tfOK(f))doTf(f); /* tahan + spesial */
  }else{
   const sp=f.c.sp*.9;
-  if(i.l){f.x-=sp;f.vxm=-1}if(i.r){f.x+=sp;f.vxm=1}
+  if(f.ds>0){f.ds--;const rd=f.c.n==='RANDY';f.x+=f.dd*(rd?6:5);f.vxm=f.dd;
+   for(let q=0;q<(rd?4:1);q++)parts.push({x:f.x-f.dd*8,y:f.y-6-q*8,vx:-f.dd*.6,vy:0,l:rd?14:8,c:rd?'#6bff9a':'#cdb8ee',z:rd?4:2,ng:1})}
+  else{if(i.l){f.x-=sp;f.vxm=-1}if(i.r){f.x+=sp;f.vxm=1}}
   if(i.j&&f.g){f.vy=-8;f.g=false;snd('lompat')}
-  const ec=enCost(f);if(i.s&&canSp(f)){f.en-=ec;f.atk=ATK.s;f.at=0;f.done=true;f.sh=false;f.ud=1;snd('api');showSp(f)}else if(i.p||i.k){f.atk=i.p?ATK.p:ATK.k;f.at=0;f.done=false;snd('ayun')}
+  const ec=enCost(f);if(i.s&&canSp(f)){f.en-=ec;f.atk=ATK.s;f.ds=0;f.at=0;f.done=true;f.sh=false;f.ud=1;snd('api');showSp(f)}else if(i.p||i.k){f.ds=0;f.atk=i.p?ATK.p:ATK.k;f.at=0;f.done=false;snd('ayun')}
  }
  f.vy+=.5;f.y+=f.vy;if(f.y>=GY){f.y=GY;f.vy=0;f.g=true}
  if(f.slam&&f.g){ /* musuh mendarat selepas hentakan Yusuf: gelombang kejut */
@@ -453,9 +459,24 @@ function spec(f,o){
  else if(n==='ZAMBRI'){if(a===9||a===17)P({vx:fc*3.8,r:5,d:9})}
  else if(n==='TOK BAHAR'){if(a===10)[-10,0,10].forEach((dx,i)=>proj.push({x:o.x+dx,y:f.y-90-i*22,vx:0,vy:3,r:9,d:7,kb:1,o:f}))}
  else if(n==='ASKAR'){if(a===8||a===12||a===16)P({vx:fc*5,r:4,d:6,y:f.y-24+(a-12)*1.5})}
- else if(n==='RANDY'){
-  if(a>=6&&a<=18){f.x+=fc*5;
-   if(!f.sh&&!o.ko&&Math.abs(o.x-f.x)<20&&Math.abs(o.y-f.y)<26){f.sh=true;hit(f,o,Math.round(16*f.c.dm),fc*5,20,7,true)}}
+ else if(n==='RANDY'){ /* Shadow Rush: meluru, patah balik, meluru lagi (3 hentaman) */
+  if(a===1){f.uc=0;f.pass=0;f.pt=0;pops.push({x:f.x-34,y:f.y-58,l:40,t:'SHADOW RUSH!',c:'#6bff9a'})}
+  else f.uc++;
+  f.at=12; /* kekalkan pose */
+  if(f.uc>=4){
+   if(f.pt===0){f.dir=Math.sign(o.x-f.x)||f.face;f.face=f.dir;f.sh=false;f.inv=0;snd('ayun')}
+   f.pt++;
+   if(f.pt<=8){
+    const x0=f.x;f.x=Math.max(14,Math.min(W-14,f.x+f.dir*14));
+    for(let q=0;q<14;q+=3)parts.push({x:x0+f.dir*q,y:f.y-8-(q%9)*2.5,vx:0,vy:0,l:10,c:q%2?'#fff':'#6bff9a',z:3,ng:1});
+    if(!f.sh&&!o.ko&&Math.abs(o.x-f.x)<20&&Math.abs(o.y-f.y)<26){
+     f.sh=true;const last=f.pass===2;
+     hit(f,o,Math.round((last?7:5)*f.c.dm),f.dir*(last?5:1),last?22:20,last?8:4,last);
+     if(last&&!o.ko&&!o.bs){o.vy=-5;o.g=false}
+    }
+   }else f.inv=1; /* hilang dalam bayang sebelum patah balik */
+   if(f.pt>=12){f.pt=0;if(++f.pass>=3||o.ko){f.inv=0;f.at=ATK.s.n+1}}
+  }
  }
  else if(n==='SAM'){ /* sulap: hilang dalam asap + kad, muncul di belakang musuh */
   const SM=(x,y,k)=>{for(let q=0;q<k;q++){const an=Math.random()*6.28,r=Math.random()*1.6;parts.push({x,y,vx:Math.cos(an)*r,vy:Math.sin(an)*r-.4,l:22+(Math.random()*10|0),c:q%3?'#8a7aa8':'#d9d2e6',z:4,ng:1})}};
@@ -759,7 +780,7 @@ function updSel(){
  $('rnd').style.display=((mode==='solo'||mode==='train')&&s2)?'':'none';
  $('hint').innerHTML='Kursor: A D / ← → / ↑ ↓ · J atau Enter pilih · K atau Esc kembali<br>'+(mode==='mp'
   ?'Dalam game — P1: A D gerak, W lompat, S tahan, F tumbuk, G tendang, H spesial.<br>P2: ← → gerak, ↑ lompat, ↓ tahan, J tumbuk, K tendang, L spesial.'
-  :'Dalam game: ← → gerak, ↑ lompat, J tumbuk, K tendang, L spesial, S/↓ tahan, P jeda.');
+  :'Dalam game: ← → gerak, ↑ lompat, J tumbuk, K tendang, L spesial, S/↓ tahan, P jeda, tekan arah dua kali untuk dash.');
  sync();
 }
 function openSel(m){mode=m;selStage=1;hideAll();$('sel').classList.remove('off');scene='sel';updSel()}
