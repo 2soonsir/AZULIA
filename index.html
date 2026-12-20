@@ -301,13 +301,16 @@ const CH=[
 {n:'SOMCHAI',secret:1,unlock:1,sn:'Terkaman Harimau',fc:'#ffffff',s:'The Tiger Fist',sp:1.8,dm:1.2,hp:110,p:{sk:'#b07a4a',gi:'#1b1b1b',bt:'#ff7a1a',hr:'#ff7a1a',bd:'#ffffff'}},
 {n:'RYUUSEI',secret:1,unlock:1,sn:'Tebasan Bertangguh',fc:'#ffffff',s:'The Shadow Ninja',sp:1.8,dm:1.2,hp:110,p:{sk:'#b07a4a',gi:'#1b1b1b',bt:'#ff7a1a',hr:'#ff7a1a',bd:'#ffffff'}},
 {n:'NORHAKIMI',secret:1,unlock:1,sn:'Silat Fist ',fc:'#ffffff',s:'The Silat Warrior',sp:1.8,dm:1.2,hp:110,p:{sk:'#b07a4a',gi:'#1b1b1b',bt:'#ff7a1a',hr:'#ff7a1a',bd:'#ffffff'}},
-{n:'ASKAR',spd:1.8,sn:'Rebelion Strike',fc:'#ff5a3a',s:'Weak Warrior',sp:1.6,dm:1,hp:100,p:{sk:'#c68642',gi:'#5a1020',bt:'#222',hr:'#222',bd:'#c0172b'}},
+{n:'ASKAR',npc:1,spd:1.8,sn:'Rebelion Strike',fc:'#ff5a3a',s:'Weak Warrior',sp:1.6,dm:1,hp:100,p:{sk:'#c68642',gi:'#5a1020',bt:'#222',hr:'#222',bd:'#c0172b'}},
 /* FINAL FORM: fail gambar adlifinal.png / adlifinal1.png, jalakhitamfinal.png / jalakhitamfinal1.png. base = watak asal (guna tetapan crop yang sama) */
 {n:'ADLI FINAL',base:'ADLI',fin:1,spd:1.15,secret:1,unlock:3,sn:'Rantai Denyutan',fc:'#9be0ff',s:'The Chosen Heir (Final)',sp:2.3,dm:1.15,hp:120,p:{sk:'#f1c9a0',gi:'#1f4fc0',bt:'#ffffff',hr:'#ffe27a',bd:'#ffd23f'}},
 {n:'JALAK HITAM FINAL',base:'JALAK HITAM',fin:1,spd:1.15,secret:1,unlock:3,sn:'Bayangan Rebellion',fc:'#c77dff',s:'Rebellion Master (Final)',sp:2,dm:1.35,hp:140,p:{sk:'#b07a4a',gi:'#2a0a3a',bt:'#c77dff',hr:'#c77dff',bd:'#ffffff'}},
 /* MR BLACK: fail gambar mrblack.png (pertarungan) dan mrblack1.png (skrin pilih watak); tetapan crop dalam crop.js */
-{n:'MR BLACK',ult:1,spd:.8,sn:'Lampu Padam',fc:'#d9d9ff',s:'The Man in Black',sp:1.7,dm:1.25,hp:105,p:{sk:'#c68642',gi:'#0b0b0b',bt:'#111111',hr:'#1b1b1b',bd:'#ffffff'}}];
+{n:'MR BLACK',ult:1,spd:.8,sn:'Lampu Padam',fc:'#d9d9ff',s:'The Man in Black',sp:1.7,dm:1.25,hp:105,p:{sk:'#c68642',gi:'#0b0b0b',bt:'#111111',hr:'#1b1b1b',bd:'#ffffff'}},
+/* JINREI: fail gambar jinrei.png (pertarungan) dan jinrei1.png (skrin pilih watak); tetapan crop dalam crop.js */
+{n:'JINREI',sn:'Tuaian Jiwa',fc:'#7dffb0',s:'The Grim Skeleton',sp:1.7,dm:1.1,hp:100,p:{sk:'#e8e4d0',gi:'#1a1a24',bt:'#2a2a38',hr:'#e8e4d0',bd:'#7dffb0'}}];
 if(typeof SD==='object')CH.forEach(c=>{if(!SD[c.n])SD[c.n]=(c.base&&SD[c.base])||c.sn});
+if(typeof ENDS==='object'&&!ENDS['JINREI'])ENDS['JINREI']='Jinrei menuai setiap jiwa yang menentang. Tiada siapa terlepas dari sabitnya.';
 /* Fail gambar: <nama>.png = dalam pertarungan, <nama>1.png = skrin pilih watak (cth adli.png, adli1.png, tokbahar1.png).
    ht = tinggi watak dalam pertarungan (sama untuk semua = sama tinggi). */
 const fname=c=>c.n.toLowerCase().replace(/ /g,''),POR={};
@@ -745,6 +748,31 @@ function spec(f,o){
     PF(o.x,o.y-12,'#c77dff',12);
    }}
  }
+ else if(n==='JINREI'){ /* Tuaian Jiwa: sabit lebar, hantu sabit hentam dari belakang, sedut HP */
+  let uc;if(a===1){f.uc=0;f.h1=0;uc=0}else uc=++f.uc;
+  if(uc>=2&&uc<30)f.at=12; /* kekalkan pose */
+  if(uc===2)pops.push({x:f.x-30,y:f.y-58,l:44,t:'TUAIAN JIWA!',c:'#7dffb0'});
+  if(uc<10&&uc%2===0){PF(f.x,f.y-22,'#7dffb0',3);PF(f.x,f.y-22,'#5a2a8a',2)}
+  if(uc===10){ /* sabitan pertama */
+   shake=4;
+   for(let k=0;k<=14;k++){const an=-1.2+k*.17;parts.push({x:f.x+fc*Math.cos(an)*34,y:f.y-22+Math.sin(an)*30,vx:0,vy:0,l:9,c:k%2?'#fff':'#7dffb0',z:3,ng:1})}
+   if(!o.ko&&(o.x-f.x)*fc>-6&&Math.abs(o.x-f.x)<64&&Math.abs(o.y-f.y)<30){
+    f.h1=1;hit(f,o,Math.round(10*f.c.dm),fc*1.5,20,5,true);
+   }
+  }
+  if(f.h1&&uc>10&&uc<=22&&!o.ko&&!o.bs)o.hs=Math.max(o.hs,3); /* musuh tersangkut */
+  if(uc===20&&f.h1&&!o.ko){ /* hantu sabit hentam dari belakang + sedut HP */
+   const sg=o.x>=f.x?1:-1,bf=o.hp;
+   for(let k=0;k<=14;k++){const an=-1.2+k*.17;parts.push({x:o.x+sg*Math.cos(an)*30,y:o.y-22+Math.sin(an)*30,vx:0,vy:0,l:10,c:k%2?'#fff':'#c77dff',z:3,ng:1})}
+   hit(f,o,Math.round(14*f.c.dm),sg*5,28,8,true);
+   const gain=Math.round((bf-o.hp)*.5);f.hp=Math.min(f.mhp,f.hp+gain);
+   for(let q=0;q<16;q++){const t=q/16;parts.push({x:o.x+(f.x-o.x)*t,y:o.y-22+(f.y-o.y)*t,vx:0,vy:-.5,l:14+q,c:q%2?'#7dffb0':'#fff',z:2,ng:1})}
+   pops.push({x:o.x-28,y:o.y-64,l:44,t:'JIWA DITUAI!',c:'#7dffb0'});
+   if(gain>0)pops.push({x:f.x-8,y:f.y-50,l:36,t:'+'+gain,c:'#7dffb0'});
+  }
+  if(uc>=14&&!f.h1)f.at=ATK.s.n+1; /* sabitan tak kena: pulih */
+  if(uc>=28)f.at=ATK.s.n+1;
+ }
  else if(a===10)P({});
 }
 
@@ -862,7 +890,8 @@ const RIVALS=[
  {a:'YUSUF',b:'TOK BAHAR',tag:'Langit dan Hujan',la:'Naga langit tak gentar dengan sedikit hujan.',lb:'Hujan murka akan memadam semangat kau.'},
  {a:'ZAMBRI',b:'ISMAIL',tag:'Kuasa Mentah',la:'Tinju aku boleh hancurkan gunung.',lb:'Gunung pun bergegar bila aku hentak tanah.'},
  {a:'NORHAKIMI',b:'ASKAR',tag:'Silat dan Pemberontakan',la:'Silat tak mengenal gentar.',lb:'Aku bangkit melawan, dan aku tak akan berundur.'},
- {a:'RANDY',b:'MR BLACK',tag:'Bayangan Hitam',la:'Aku lebih laju daripada bayang kau.',lb:'Cuba. Kau akan lihat gelap yang sebenar.'}];
+ {a:'RANDY',b:'MR BLACK',tag:'Bayangan Hitam',la:'Aku lebih laju daripada bayang kau.',lb:'Cuba. Kau akan lihat gelap yang sebenar.'},
+ {a:'JINREI',b:'ASKAR',tag:'Maut dan Pemberontak',la:'Setiap jiwa akan aku tuai.',lb:'Aku tak takut pada maut.'}];
 const baseN=i=>CH[i].base||CH[i].n;
 function rivalFor(i1,i2){
  const x=baseN(i1),y=baseN(i2);
