@@ -35,11 +35,11 @@ const BIO={
 };
 
 const arcN=()=>{try{return +localStorage.getItem('azulia_arc')||0}catch(e){return 0}};
-const avail=i=>!CH[i].secret||arcN()>=CH[i].unlock;
+const avail=i=>(typeof SELCFG!=='undefined'&&SELCFG.unlockAll)||!CH[i].secret||arcN()>=CH[i].unlock;
 let bioI=0;
 
 function refreshLocks(){
- [...$('cards').children].forEach((b,i)=>{const ok=avail(i);b.classList.toggle('lk',!ok);b.querySelector('.nm').textContent=ok?CH[i].n:'???'});
+ [...$('cards').children].forEach(b=>{const i=+b.dataset.i,ok=avail(i);b.classList.toggle('lk',!ok);b.querySelector('.nm').textContent=ok?CH[i].n:'???'});
 }
 function openBio(){
  hideAll();$('bio').classList.remove('off');scene='bio';bioShow(bioI);
@@ -110,9 +110,7 @@ const m=$('menu'),ic={
   if(c.secret&&!avail(CH.indexOf(c))){k.clearRect(0,0,cw,ch);k.fillStyle='#5b4a8a';k.font='bold '+(ch*.6|0)+'px monospace';k.textAlign='center';k.fillText('?',cw/2,ch*.72);return}
   dp(k,c,cw,ch,cover,sc);
  };
- [...$('cards').children].forEach((b,i)=>{const f=b.onclick;b.onclick=e=>{if(avail(i))f.call(b,e)}});
- $('rnd').onclick=()=>{let e;do e=Math.random()*CH.length|0;while(e===pick||!avail(e));pick2=e;sync();openArena()};
- window.arcadeStart=()=>{mode='arcade';arc.order=CH.map((c,i)=>i).filter(i=>i!==pick&&avail(i)).sort(()=>Math.random()-.5);arc.i=0;arcadeIntro()};
+ [...$('cards').children].forEach(b=>{const i=+b.dataset.i,f=b.onclick;b.onclick=e=>{if(avail(i))f.call(b,e)}});
  const ae=arcadeEnd;
  window.arcadeEnd=(w,sk,on)=>{
   const fin=w>0&&arc.i>=arc.order.length-1;
