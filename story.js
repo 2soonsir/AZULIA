@@ -27,54 +27,62 @@
 const STORY={
  hero:'ADLI',
  bab:[
-  {tajuk:'BAB 1 — SETERU',lawan:'HARIMAU',bg:'gelanggangrahim',menang:1,rig:'lose',special:false,tenaga:0,lv:1.4,
-   taunt:'Tunjukkan di mana gurumu bersembunyi!',
+  {tajuk:'BAB 1 · LATIHAN ADLI',lawan:'TOK BAHAR',bg:'gelanggangrahim',menang:1,special:false,tenaga:0,lv:.3,par:70,
+   taunt:'Tumbuk, tendang, tahan, lompat. Tunjuk pada Tok.',
    pra:[
-    ['N','Adli tiba di gelanggang keluarga Rahim di Kampung Sentosa Baru, tempat dia belajar seni pertahankan diri daripada guru silat yang dihormati, Tok Bahar.'],
-    ['N','Namun tiba-tiba, seorang pemuda dari Puak Taring Kelam muncul di gelanggang itu.'],
-    ['HARIMAU','Aku Harimau. Aku datang mencari guru silat bernama Bahar.'],
-    ['ADLI','Kalau mahu bertemu Tok Bahar, langkah mayat aku dahulu.'],
-    ['HARIMAU','Kalau itu pilihanmu, bersedialah.']
+    ['N','Di Nusaraya, seni mempertahankan diri ialah warisan, maruah dan lambang kekuatan setiap puak.'],
+    ['N','Di gelanggang keluarga Rahim, Kampung Sentosa Baru, Tok Bahar dari Puak Silat Waja melatih anak muridnya, Adli.'],
+    ['TOK BAHAR','Kuat saja tak cukup, Adli. Kau kena tahu bila nak menyerang, bertahan dan mengelak.'],
+    ['ADLI','Baik, Tok Bahar!']
    ],
    selepas:[
-    ['N','Adli tewas di tangan {lawan}. Dia masih belum cukup kuat.'],
-    ['HARIMAU','Lemah. Sampaikan pada gurumu, aku akan kembali.']
+    ['TOK BAHAR','Bagus. Asas kau dah ada. Tapi ingat, asas baru permulaan.']
    ]},
-  {tajuk:'BAB 2 — TENAGA DALAMAN',lawan:'TOK BAHAR',bg:'gelanggangrahim',menang:1,special:true,tenaga:50,lv:.5,hint:true,par:70,
+  {tajuk:'BAB 1 · SETERU',lawan:'HARIMAU',bg:'gelanggangrahim',menang:1,rig:'lose',special:false,tenaga:0,lv:1.4,
+   taunt:'Mari, budak mentah. Aku bagi kau sepuluh saat.',
    pra:[
-    ['N','Selepas tewas di tangan Harimau, Tok Bahar mula mengajar Adli menggunakan tenaga dalam yang dipelajari dari ayahnya.'],
-    ['TOK BAHAR','Rasakan tenaga dalam dirimu, Adli. Tekan SPESIAL apabila bar biru penuh separuh.'],
+    ['N','Selepas latihan, suasana di gelanggang kembali tenang.'],
+    ['TOK BAHAR','Tok nak ke Pasar Segar. Ada orang luar berkeliaran di sana. Jaga gelanggang.'],
+    ['N','Tidak lama kemudian, seorang pemuda dari Puak Taring Kelam menendang pintu gelanggang.'],
+    ['HARIMAU','Aku Harimau. Mana guru silat bernama Bahar?'],
+    ['ADLI','Tok Bahar tiada.'],
+    ['HARIMAU','Kalau orang tua itu menyorok, biar gelanggangnya yang jawab.'],
+    ['ADLI','Sentuh gelanggang ni, kau kena hadapi aku dulu!']
+   ],
+   selepas:[
+    ['N','Adli tewas di tangan {lawan}. Keyakinan sahaja tidak mampu melindungi apa-apa.'],
+    ['HARIMAU','Kosong. Suruh gurumu cari aku sebelum purnama. Kalau tidak, gelanggang ni jadi abu.']
+   ]},
+  {tajuk:'BAB 1 · TENAGA DALAMAN',lawan:'TOK BAHAR',bg:'gelanggangrahim',menang:1,special:true,tenaga:50,lv:.5,hint:true,par:70,
+   pra:[
+    ['TOK BAHAR','Adli! Siapa buat semua ni?'],
+    ['ADLI','Harimau, dari Taring Kelam. Maaf, Tok. Saya kalah.'],
+    ['TOK BAHAR','Jadi Taring Kelam sudah mula bergerak... Kau kalah, tapi kau tak lari.'],
+    ['TOK BAHAR','Masanya kau belajar tenaga dalam, yang pernah kau pelajari asasnya dari ayahmu.'],
+    ['TOK BAHAR','Tarik nafas. Fikirkan apa yang kau nak lindungi. Tekan SPESIAL apabila bar biru penuh separuh.'],
     ['ADLI','Baik, Tok. Saya bersedia.']
    ],
    selepas:[
-    ['N','Adli menguasai tenaga dalam. Kini dia boleh melepaskan serangan Spesial.'],
-    ['TOK BAHAR','Ilmu ini bukan untuk bermegah, Adli. Ia untuk melindungi.']
+    ['ADLI','Wow! Ini... Blue Pulse saya?'],
+    ['TOK BAHAR','Ya. Tapi ilmu ini bukan untuk bermegah. Ia untuk melindungi.'],
+    ['ADLI','Tok, perut saya pun ada tenaga dalam. Dari tadi berbunyi.'],
+    ['TOK BAHAR','Pergilah makan di Pasar Segar. Jangan cari masalah.']
    ]},
-  {tajuk:'BAB 3 — ASKAR REBELLION',lawan:'ASKAR',bg:'pasarsegar',menang:2,special:true,tenaga:0,lv:1,par:90,
-   taunt:'Pasar ini milik Rebellion sekarang!',
+  {tajuk:'BAB 1 · ASKAR REBELLION',lawan:'ASKAR',bg:'pasarsegar',menang:5,special:true,tenaga:0,lv:1,par:220,
+   pusingan:['Budak ni biar aku settle.','Cuba tangkap aku dulu!','Tumbuklah sampai penat.','Kau dah kacau kerja kami.','Cukup main-mainnya. Aku sendiri turun.'],
    pra:[
-    ['N','Askar Rebellion mengganas di Pasar Segar. Adli mesti menghentikan mereka.'],
-    ['ASKAR','Berundur, budak. Pasar ini bawah kawalan Rebellion.'],
-    ['ADLI','Tidak selagi aku masih berdiri.']
+    ['N','Pasar Segar huru-hara. Gerai terbalik dan askar Rebellion menutup semua jalan keluar.'],
+    ['ASKAR','Ini bukan urusan kau, budak. Beredar!'],
+    ['ADLI','Tok suruh jangan cari masalah... tapi masalah yang cari orang pasar ni.']
    ],
    selepas:[
-    ['N','Askar Rebellion rebah. Pasar Segar kembali aman.']
-   ]},
-  /* ---- DRAF: bab rematch Harimau + fasa 2. Ubah ceritanya ikut kehendak ---- */
-  {tajuk:'BAB 4 — TUNTUTAN HARIMAU',lawan:'HARIMAU',bg:'gelanggangtaring',menang:1,special:true,tenaga:0,lv:1.2,par:80,
-   taunt:'Kali ini aku tak akan bertahan!',
-   fasa2:{bila:.4,pulih:.35,lv:1.3,teks:'Belum... belum tamat! Rasakan cakar apiku!'},
-   pra:[
-    ['N','Harimau kembali, kali ini di gelanggang Puak Taring Kelam sendiri.'],
-    ['HARIMAU','Kau lain sekarang. Aku boleh rasa tenaga itu.'],
-    ['ADLI','Aku bukan lagi budak yang kau tewaskan dahulu.']
-   ],
-   selepas:[
-    ['HARIMAU','Kau... menang. Akui sahaja, aku tersilap menilai Tok Bahar.'],
-    ['N','Adli berdiri di gelanggang Taring Kelam. Namanya mula disebut dari kampung ke kampung.']
+    ['ADLI','Fuh... Akhirnya selesai.'],
+    ['ASKAR','Blue Pulse... Rebellion akan kembali, budak. Dan bukan untuk pasar.'],
+    ['HARIMAU','Jadi budak mentah itu dah ada taring.'],
+    ['N','Pasar Segar selamat, buat masa ini. Tetapi purnama semakin hampir.']
    ]}
  ],
- tamat:'Adli berdiri sebagai pahlawan Nadi Fighters. (Cerita sebenar menyusul.)'
+ tamat:'BAB 1 TAMAT. Bersambung...'
 };
 
 /* ---------------- keadaan ---------------- */
@@ -89,7 +97,7 @@ const storyRig=()=>bab().rig==='lose';
 const GR={S:4,A:3,B:2,C:1};
 
 /* ---------------- simpan kemajuan ---------------- */
-const SKEY='azulia_story';
+const SKEY='azulia_story_v3';
 function sv(){try{const o=JSON.parse(localStorage.getItem(SKEY));return o&&typeof o.p==='number'?o:{p:0,g:[]}}catch(e){return{p:0,g:[]}}}
 function ss(o){try{localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}
 
@@ -256,15 +264,11 @@ function storyIntro(){
 function openMap(){
  mode='story';ensureSty();hideAll();dlg=null;scene='story';P1=P2=null;
  const d=sv(),box=$('scl');box.innerHTML='';
- STORY.bab.forEach((b,i)=>{
-  const open=i<=d.p,gr=d.g[i];
-  const x=document.createElement('button');
-  x.className='nd'+(open?'':' lk')+(i===Math.min(d.p,STORY.bab.length-1)?' cur':'');
-  x.innerHTML=(open?'⚔️':'🔒')+'<span>'+(open?T0(b.tajuk):'BAB '+(i+1)+' — ???')+
-   '<small>'+(open?'Lawan: '+b.lawan:'Tamatkan bab sebelumnya')+'</small></span>'+(gr?'<span class="gr">'+gr+'</span>':'');
-  if(open)x.onclick=()=>{storyIdx=i;storyIntro()};
-  box.appendChild(x);
- });
+ const node=(cls,html,fn)=>{const x=document.createElement('button');x.className='nd'+cls;x.innerHTML=html;if(fn)x.onclick=fn;box.appendChild(x)};
+ const siap=d.p>=STORY.bab.length;
+ node(' cur','⚔️<span>BAB 1 — CABARAN DARI TARING KELAM<small>'+(siap?'Tamat · main semula':'Bahagian '+(d.p+1)+'/'+STORY.bab.length)+'</small></span>',
+  ()=>{storyIdx=siap?0:d.p;storyIntro()});
+ for(let n=2;n<=5;n++)node(' lk','🔒<span>BAB '+n+' — ???<small>Akan datang</small></span>');
  const mb=$('smb');mb.innerHTML='';
  [['Mula baharu',()=>{if(confirm('Padam kemajuan cerita dan mula dari Bab 1?')){ss({p:0,g:[]});storyIdx=0;storyIntro()}},true],
   ['Menu utama',goMenu,true]].forEach(([t,fn,alt])=>{const y=document.createElement('button');y.className='btn'+(alt?' alt':'');y.textContent=t;y.onclick=fn;mb.appendChild(y)});
@@ -278,7 +282,8 @@ function storyRoundSetup(){
  const b=bab();need=b.menang;P1.en=b.tenaga||0;hintDone=false;fasaDone=false;
  if(round===1){st={f:0,taken:0,landed:0}}
  if(P2.ai)P2.ai.lv=(b.lv||1)*(typeof DIFFS!=='undefined'?DIFFS[di][1]:1);
- if(round===1&&b.taunt){cap={w:b.lawan,t:b.taunt};capT=170}else{cap=null;capT=0}
+ const tk=b.pusingan?b.pusingan[round-1]:(round===1?b.taunt:'');
+ if(tk){cap={w:b.lawan,t:tk};capT=170}else{cap=null;capT=0}
 }
 
 /* pemain kena lebih kuat (bab rig); lawan tak boleh jatuh bawah 60% HP */
@@ -349,8 +354,8 @@ function storyEnd(w,sk,on){
   if(w>0&&last&&STORY.tamat)lines.push({w:'N',t:STORY.tamat});
   const btns=(w>0&&last)
    ?[['Kredit',credits],['Peta cerita',openMap,true],['Menu utama',goMenu,true]]
-   :[['Bab seterusnya',()=>{storyIdx++;storyIntro()}],['Peta cerita',openMap,true],['Menu utama',goMenu,true]];
-  dialog({title:w>0&&last?'TAMAT':T(b.tajuk),label:w>0?'MENANG':'KALAH',bg:b.bg,lines:lines.map(l=>[l.w,l.t]),btns,extra});
+   :[['Teruskan',()=>{storyIdx++;storyIntro()}],['Peta cerita',openMap,true],['Menu utama',goMenu,true]];
+  dialog({title:w>0&&last?'BAB 1 TAMAT':T(b.tajuk),label:w>0?'MENANG':'KALAH',bg:b.bg,lines:lines.map(l=>[l.w,l.t]),btns,extra});
  }else{
   showPanel(w<0?'KALAH':'SERI',w<0?on+' terlalu kuat'+sk+'. Cuba lagi!':'Kedua-duanya sama kuat'+sk+'.',
    [['Cuba lagi',begin],['Peta cerita',openMap,true],['Menu utama',goMenu,true]]);
