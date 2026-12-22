@@ -27,8 +27,8 @@
 const STORY={
  hero:'ADLI',
  bab:[
-  {tajuk:'BAB 1 · LATIHAN ADLI',lawan:'TOK BAHAR',bg:'gelanggangrahim',menang:1,special:false,tenaga:0,lv:.3,par:70,
-   taunt:'Tumbuk, tendang, tahan, lompat. Tunjuk pada Tok.',
+  {tajuk:'BAB 1 BAHAGIAN 1· LATIHAN ADLI',lawan:'TOK BAHAR',bg:'gelanggangrahim',menang:1,special:false,tenaga:0,lv:.3,par:70,
+   taunt:'Tumbuk, tendang, tahan, lompat. Tunjuk pada Tok cepat.',
    pra:[
     ['N','Di Nusaraya, seni mempertahankan diri ialah warisan, maruah dan lambang kekuatan setiap puak.'],
     ['N','Di gelanggang keluarga Rahim, Kampung Sentosa Baru, Tok Bahar dari Puak Silat Waja melatih anak muridnya, Adli.'],
@@ -38,7 +38,7 @@ const STORY={
    selepas:[
     ['TOK BAHAR','Bagus. Asas kau dah ada. Tapi ingat, asas baru permulaan.']
    ]},
-  {tajuk:'BAB 1 · SETERU',lawan:'HARIMAU',bg:'gelanggangrahim',menang:1,rig:'lose',special:false,tenaga:0,lv:1.4,
+  {tajuk:'BAB 1 BAHAGIAN 2 · SETERU',lawan:'HARIMAU',bg:'gelanggangrahim',menang:1,rig:'lose',special:false,tenaga:0,lv:1.4,
    taunt:'Mari, budak mentah. Aku bagi kau sepuluh saat.',
    pra:[
     ['N','Selepas latihan, suasana di gelanggang kembali tenang.'],
@@ -53,12 +53,12 @@ const STORY={
     ['N','Adli tewas di tangan {lawan}. Keyakinan sahaja tidak mampu melindungi apa-apa.'],
     ['HARIMAU','Kosong. Suruh gurumu cari aku sebelum purnama. Kalau tidak, gelanggang ni jadi abu.']
    ]},
-  {tajuk:'BAB 1 · TENAGA DALAMAN',lawan:'TOK BAHAR',bg:'gelanggangrahim',menang:1,special:true,tenaga:50,lv:.5,hint:true,par:70,
+  {tajuk:'BAB 1 BAHAGIAN 3· TENAGA DALAMAN',lawan:'TOK BAHAR',bg:'gelanggangrahim',menang:1,special:true,tenaga:50,lv:.5,hint:true,par:70,
    pra:[
     ['TOK BAHAR','Adli! Siapa buat semua ni?'],
     ['ADLI','Harimau, dari Taring Kelam. Maaf, Tok. Saya kalah.'],
     ['TOK BAHAR','Jadi Taring Kelam sudah mula bergerak... Kau kalah, tapi kau tak lari.'],
-    ['TOK BAHAR','Masanya kau belajar tenaga dalam, yang pernah kau pelajari asasnya dari ayahmu.'],
+    ['TOK BAHAR','Masanya kau belajar tenaga dalam, yang pernah aku pelajari asasnya dari ayahku.'],
     ['TOK BAHAR','Tarik nafas. Fikirkan apa yang kau nak lindungi. Tekan SPESIAL apabila bar biru penuh separuh.'],
     ['ADLI','Baik, Tok. Saya bersedia.']
    ],
@@ -66,7 +66,7 @@ const STORY={
     ['ADLI','Wow! Ini... Blue Pulse saya?'],
     ['TOK BAHAR','Ya. Tapi ilmu ini bukan untuk bermegah. Ia untuk melindungi.'],
     ['ADLI','Tok, perut saya pun ada tenaga dalam. Dari tadi berbunyi.'],
-    ['TOK BAHAR','Pergilah makan di Pasar Segar. Jangan cari masalah.']
+    ['TOK BAHAR','Pergilah makan di Pasar Segar warung Pak Atan masih buka. Jangan cari masalah.']
    ]},
   {tajuk:'BAB 1 · ASKAR REBELLION',lawan:'ASKAR',bg:'pasarsegar',menang:5,special:true,tenaga:0,lv:1,par:220,
    pusingan:['Budak ni biar aku settle.','Cuba tangkap aku dulu!','Tumbuklah sampai penat.','Kau dah kacau kerja kami.','Cukup main-mainnya. Aku sendiri turun.'],
