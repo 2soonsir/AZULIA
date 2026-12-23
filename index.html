@@ -1383,5 +1383,55 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{const m=mapKey(nk(e));if(m&&HOLD[m[1]])m[0][m[1]]=0});
 runSplash();
 </script>
+<script>
+/* ===== ZOOM.JS — zum muka watak bila tekan Spesial =====
+   Ubah ZUM / MASUK / TAHAN / KELUAR / TINGGI di bawah ikut suka. */
+(()=>{
+const ZUM=3,       /* kekuatan zum */
+      MASUK=10,    /* bingkai zum masuk (60 = 1 saat) */
+      TAHAN=28,    /* bingkai tahan pada muka */
+      KELUAR=10,   /* bingkai zum keluar */
+      TINGGI=42;   /* jarak muka dari kaki; besarkan kalau kamera kena badan, kecilkan kalau terlalu atas */
+const JUM=MASUK+TAHAN+KELUAR;
+const salin=document.createElement('canvas');salin.width=W;salin.height=H;
+const s=salin.getContext('2d');
+let t=0,w=null;
+const asalTick=tick,asalRender=render;
+
+tick=function(){
+ if(t>0){
+  if(!P1||scene!=='fight'){t=0;w=null;return}
+  if(!paused&&++t>JUM){t=0;w=null} /* game berhenti sekejap semasa zum */
+  return;
+ }
+ asalTick();
+ if(!P1)return;
+ for(const f of[P1,P2]){
+  if(f.atk!==ATK.s)f.zd=0;
+  else if(!f.zd&&!t){f.zd=1;t=1;w=f;snd('mula')}
+ }
+};
+
+render=function(){
+ asalRender();
+ if(!t||!w||!P1||scene!=='fight'){t=0;w=null;return}
+ let k=t<=MASUK?t/MASUK:t>MASUK+TAHAN?(JUM-t)/KELUAR:1;
+ k=Math.max(0,Math.min(1,k));k=k*k*(3-2*k);
+ const z=1+(ZUM-1)*k,sw=W/z,sh=H/z;
+ const cx=W/2+(w.x-W/2)*k,cy=H/2+(w.y-TINGGI-H/2)*k;
+ const sx=Math.max(0,Math.min(W-sw,cx-sw/2)),sy=Math.max(0,Math.min(H-sh,cy-sh/2));
+ s.clearRect(0,0,W,H);s.drawImage(cv,0,0);
+ g.save();gimageSmoothingEnabled=false;
+ g.drawImage(salin,sx,sy,sw,sh,0,0,W,H);
+ /* jalur sinema + nama spesial */
+ const b=Math.round(24*k);
+ g.fillStyle='#000';g.fillRect(0,0,W,b);g.fillRect(0,H-b,W,b);
+ g.globalAlpha=k;g.font='bold 14px monospace';g.textAlign='center';
+ g.fillStyle='#000';g.fillText(w.c.sn.trim()+'!',W/2+1,H-7);
+ g.fillStyle=w.c.fc;g.fillText(w.c.sn.trim()+'!',W/2,H-8);
+ g.restore();
+};
+})();
+</script>
 </body>
 </html>
