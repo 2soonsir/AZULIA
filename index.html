@@ -113,9 +113,44 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @keyframes vsp{0%,55%{transform:scale(0);opacity:0}80%{transform:scale(1.4)}100%{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){#vl,#vr,.vsbig{animation:none}}
 #menu{gap:8px}#menu .btn{padding:9px 22px;font-size:16px}
-/* ===== MENU: susunan asal + latar Adli ===== */
-#menu{justify-content:safe center;background:linear-gradient(rgba(20,16,31,.6),rgba(20,16,31,.9)),url(menu_adli.jpg) center top/cover no-repeat,#14101f}
-#menu>*{flex-shrink:0}
+/* ===== MENU TELEFON: 2 lajur, muat satu skrin ===== */
+#menu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-rows:max-content;align-content:safe end;justify-content:stretch;gap:8px;padding:14px;overflow-y:auto;background:linear-gradient(rgba(10,9,22,0) 25%,rgba(10,9,22,.82) 55%,#0a0916),url(menu_adli.jpg) center top/cover no-repeat,#14101f}
+#menu.off{display:none}
+#menu h1{grid-column:1/-1;font-size:24px;text-align:left;text-shadow:2px 2px 0 #c0172b}
+#menu .btn.mode,#menu #df,#menu #mu{width:100%;min-width:0;margin:0;padding:6px;min-height:50px;font-size:14px;line-height:1.2;border:2px solid #5b4a8a;border-radius:10px;background:rgba(35,26,58,.94);color:#f4e9d0}
+#menu .btn.mode small{display:none}
+#menu .btn.mode[data-m=story]{grid-column:1/-1;order:-1;min-height:66px;font-size:22px;background:#ffcf4a;border-color:#ffcf4a;color:#14101f}
+#menu .btn.mode[data-m=story] small{display:block;font-size:11px}
+#menu h1{order:-2}
+#menu #df,#menu #mu{min-height:38px;font-size:11px;background:transparent;border-color:#ffcf4a;color:#ffcf4a}
+#menu .btn.mode:active{background:#c0172b;color:#fff}
+/* gaya menu: hanya warna, ikon dan animasi; susunan tidak berubah */
+#menu h1{font:400 34px/1.1 Anton,Impact,sans-serif;letter-spacing:3px;color:#fff;text-shadow:3px 3px 0 #c0172b;border-bottom:3px solid #ffcf4a;padding-bottom:4px;justify-self:start}
+#menu .btn.mode{position:relative;overflow:hidden;min-height:56px;text-align:left;padding:6px 12px;border:1px solid rgba(255,255,255,.25);border-left:5px solid var(--c);border-radius:6px 16px 6px 16px;background:linear-gradient(115deg,var(--c) -10%,rgba(14,16,36,.94) 70%);box-shadow:0 4px 0 rgba(0,0,0,.6);font:400 16px/1.15 Anton,Impact,sans-serif;letter-spacing:1px;animation:mMuncul .35s ease-out both}
+#menu .btn.mode::after{position:absolute;right:-4px;bottom:-8px;font-size:40px;opacity:.3;pointer-events:none}
+#menu .btn.mode[data-m=story]{min-height:92px;padding:10px 16px;font-size:34px;color:#fff;border:2px solid #ffcf4a;background:linear-gradient(90deg,rgba(150,10,35,.96) 30%,rgba(150,10,35,.35)),url(peta.jpg) center 40%/cover;text-shadow:2px 2px 0 #000;box-shadow:0 0 16px rgba(255,207,74,.45),0 4px 0 #000}
+#menu .btn.mode[data-m=story] small{font:700 11px/1.3 'Courier New',monospace;letter-spacing:0;color:#ffe9a8;text-shadow:0 1px 2px #000}
+#menu .btn.mode[data-m=story]::after{content:"▶";right:14px;bottom:30px;font-size:26px;opacity:1;color:#ffcf4a}
+#menu .btn.mode:active{filter:brightness(1.5)}
+@keyframes mMuncul{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+#menu [data-m=solo]{--c:#2f6fe0}#menu [data-m=solo]::after{content:"🥊"}
+#menu [data-m=mp]{--c:#0e8f9e}#menu [data-m=mp]::after{content:"👥"}
+#menu [data-m=arcade]{--c:#7a3fc0}#menu [data-m=arcade]::after{content:"🕹️"}
+#menu [data-m=daily]{--c:#d96b12}#menu [data-m=daily]::after{content:"📅"}
+#menu [data-m=tourney]{--c:#a87d00}#menu [data-m=tourney]::after{content:"🏆"}
+#menu [data-m=train]{--c:#1d8a55}#menu [data-m=train]::after{content:"🎯"}
+#menu [data-m=biodata]{--c:#44608f}#menu [data-m=biodata]::after{content:"🪪"}
+#menu [data-m=blueprint]{--c:#44608f}#menu [data-m=blueprint]::after{content:"📐"}
+#menu .mode[data-m=story]{animation-delay:0.00s}
+#menu .mode[data-m=solo]{animation-delay:0.05s}
+#menu .mode[data-m=mp]{animation-delay:0.10s}
+#menu .mode[data-m=arcade]{animation-delay:0.15s}
+#menu .mode[data-m=daily]{animation-delay:0.20s}
+#menu .mode[data-m=tourney]{animation-delay:0.25s}
+#menu .mode[data-m=train]{animation-delay:0.30s}
+#menu .mode[data-m=biodata]{animation-delay:0.35s}
+#menu .mode[data-m=blueprint]{animation-delay:0.40s}
+@media(prefers-reduced-motion:reduce){#menu .btn.mode{animation:none}}
 /* ===== SKRIN TAJUK (poster Harimau lawan Adli: harimau1.png & adli1.png) ===== */
 #intro{display:block;padding:0;overflow:hidden;background:#07060c}
 #intro.off{display:none}
