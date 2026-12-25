@@ -114,22 +114,19 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){#vl,#vr,.vsbig{animation:none}}
 #menu{gap:8px}#menu .btn{padding:9px 22px;font-size:16px}
 /* ===== MENU ANIMASI ===== */
-#menu{display:grid;grid-template-columns:1fr 1fr;align-content:safe end;justify-content:center;gap:9px 12px;padding:14px 16px 18px;text-align:left;background:#0b1026;overflow:hidden auto}
+#menu{display:block;padding:0;background:#080c20;overflow:hidden;text-align:left}
 #menu.off{display:none}
-#menu::before{content:"";position:fixed;inset:0;z-index:-2;background:url(menu_adli.jpg) center top/cover;animation:mZoom 14s ease-in-out infinite alternate}
-#menu::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(8,12,32,0) 22%,rgba(8,12,32,.82) 58%,#080c20),repeating-linear-gradient(115deg,transparent 0 38px,rgba(90,176,255,.13) 38px 41px);animation:mLaju 1.6s linear infinite}
-#menu h1{grid-column:1/-1;font:400 clamp(38px,13vw,66px)/1 Anton,Impact,sans-serif;letter-spacing:3px;color:#fff;transform:rotate(-4deg);text-shadow:3px 3px 0 #2f6fe0,7px 7px 0 #000;margin:0 0 6px;animation:mTajuk .6s cubic-bezier(.2,1.6,.4,1) both}
-#menu h1::after{content:" ⚡";color:#ffcf4a}
-#menu .btn.mode{position:relative;overflow:hidden;width:100%;min-width:0;min-height:54px;display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:center;column-gap:8px;padding:6px 10px;text-align:left;color:#fff;background:linear-gradient(100deg,var(--c) 0 34%,rgba(10,14,34,.92) 34.5%);border:2px solid var(--c);border-radius:3px;transform:skewX(-8deg);box-shadow:4px 4px 0 #000;font:400 clamp(14px,4.2vw,21px)/1.1 Anton,Impact,sans-serif;letter-spacing:.5px;transition:transform .15s,box-shadow .15s;animation:mKiri .45s cubic-bezier(.2,1.4,.4,1) both}
-#menu .btn.mode::before{grid-row:1/3;font-size:22px;width:30px;text-align:center}
-#menu .btn.mode small{display:block;grid-column:2;margin:2px 0 0;font:400 9px/1.2 'Courier New',monospace;letter-spacing:0;opacity:.8}
-#menu .btn.mode:hover,#menu .btn.mode:focus-visible{transform:skewX(-8deg) scale(1.05);box-shadow:0 0 18px var(--c)}
-#menu .btn.mode:active{transform:skewX(-8deg) scale(.95);box-shadow:none;background:var(--c)}
-#menu [data-m=story]{grid-column:1/-1;order:-1;min-height:76px;font-size:clamp(26px,8vw,38px);border-color:#ffcf4a;background:linear-gradient(100deg,#c0172b 0 45%,#3a0d2a)}
-#menu [data-m=story]::before{font-size:34px;width:48px}
-#menu h1{order:-2}
-#menu [data-m=story] small{font-size:11px}
-#menu [data-m=story]::after{content:"";position:absolute;top:0;bottom:0;width:36px;background:rgba(255,255,255,.3);transform:skewX(-20deg);animation:mKilat 2.6s ease-in-out infinite}
+#menu::before{content:"";position:fixed;inset:0;background:url(menu_adli.jpg) center top/cover;animation:mZoom 14s ease-in-out infinite alternate}
+#menu::after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(8,12,32,0) 45%,#080c20 88%)}
+#menu h1{position:absolute;z-index:1;left:18px;bottom:292px;font:400 clamp(34px,11vw,60px)/1 Anton,Impact,sans-serif;letter-spacing:2px;color:#fff;transform:rotate(-4deg);text-shadow:3px 3px 0 #c0172b,6px 6px 0 #000}
+#mrow{position:absolute;z-index:1;left:0;right:0;bottom:62px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;padding:14px 18px;scrollbar-width:none;touch-action:pan-x}
+#menu .btn.mode{flex:0 0 min(64vw,240px);height:200px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:6px;padding:14px;margin:0;width:auto;overflow:hidden;scroll-snap-align:start;text-align:left;color:#fff;background:linear-gradient(160deg,var(--c),#0a0e22 75%);border:3px solid var(--c);border-radius:14px;box-shadow:0 6px 0 #000;font:400 24px/1.1 Anton,Impact,sans-serif;animation:mKad .5s cubic-bezier(.2,1.3,.4,1) both}
+#menu .btn.mode::before{font-size:46px;margin-bottom:auto}
+#menu .btn.mode small{display:block;margin:0;font:400 11px/1.35 'Courier New',monospace;opacity:.85}
+#menu .btn.mode:active{transform:scale(.95)}
+#menu [data-m=story]{border-color:#ffcf4a}
+#menu #df,#menu #mu{position:absolute;z-index:1;bottom:14px;width:calc(50% - 24px);padding:9px 4px;font-size:12px;color:#ffcf4a;background:rgba(0,0,0,.6);border:1px solid #ffcf4a}
+#menu #df{left:18px}#menu #mu{right:18px}
 #menu [data-m=story]{--c:#c0172b}#menu [data-m=story]::before{content:"📖"}
 #menu [data-m=solo]{--c:#2f6fe0}#menu [data-m=solo]::before{content:"🥊"}
 #menu [data-m=mp]{--c:#2f6fe0}#menu [data-m=mp]::before{content:"👥"}
@@ -139,25 +136,39 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #menu [data-m=train]{--c:#1d8a55}#menu [data-m=train]::before{content:"🎯"}
 #menu [data-m=biodata]{--c:#3d5a80}#menu [data-m=biodata]::before{content:"🪪"}
 #menu [data-m=blueprint]{--c:#3d5a80}#menu [data-m=blueprint]::before{content:"📐"}
-#menu .mode:nth-of-type(1){animation-delay:0.10s}
-#menu .mode:nth-of-type(2){animation-delay:0.16s;animation-name:mKanan}
-#menu .mode:nth-of-type(3){animation-delay:0.22s}
-#menu .mode:nth-of-type(4){animation-delay:0.28s;animation-name:mKanan}
-#menu .mode:nth-of-type(5){animation-delay:0.34s}
-#menu .mode:nth-of-type(6){animation-delay:0.40s;animation-name:mKanan}
-#menu .mode:nth-of-type(7){animation-delay:0.46s}
-#menu .mode:nth-of-type(8){animation-delay:0.52s;animation-name:mKanan}
-#menu .mode:nth-of-type(9){animation-delay:0.58s}
-#menu #df,#menu #mu{min-width:0;padding:7px 6px;font-size:11px;color:#ffcf4a;background:rgba(0,0,0,.6);border:1px solid rgba(255,207,74,.6);animation:mKiri .4s .7s both}
-@keyframes mKiri{from{translate:-110vw 0;opacity:0}to{translate:0 0;opacity:1}}
-@keyframes mKanan{from{translate:110vw 0;opacity:0}to{translate:0 0;opacity:1}}
-@keyframes mTajuk{from{scale:2.4;opacity:0}to{scale:1;opacity:1}}
+#menu .mode:nth-child(1){animation-delay:0.00s}
+#menu .mode:nth-child(2){animation-delay:0.07s}
+#menu .mode:nth-child(3){animation-delay:0.14s}
+#menu .mode:nth-child(4){animation-delay:0.21s}
+#menu .mode:nth-child(5){animation-delay:0.28s}
+#menu .mode:nth-child(6){animation-delay:0.35s}
+#menu .mode:nth-child(7){animation-delay:0.42s}
+#menu .mode:nth-child(8){animation-delay:0.49s}
+#menu .mode:nth-child(9){animation-delay:0.56s}
+@keyframes mKad{from{opacity:0}to{opacity:1}}
 @keyframes mZoom{to{transform:scale(1.08)}}
-@keyframes mLaju{to{background-position:0 0,160px 0}}
-@keyframes mKilat{0%,55%{left:-25%}100%{left:125%}}
-@media(orientation:landscape) and (max-height:560px){#menu{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 10px}#menu [data-m=story]{grid-column:span 4;min-height:52px}#menu h1{font-size:30px}}
-@media(min-width:700px){#menu{grid-template-columns:repeat(2,minmax(0,280px))}}
-@media(prefers-reduced-motion:reduce){#menu *,#menu::before,#menu::after{animation:none!important}}
+@media(max-height:560px){#menu h1{display:none}#menu .btn.mode{height:150px}#menu .btn.mode::before{font-size:32px}}
+@media(prefers-reduced-motion:reduce){#menu::before,#menu .btn{animation:none!important}}
+/* ===== SKRIN TAJUK (poster Harimau lawan Adli: harimau1.png & adli1.png) ===== */
+#intro{display:block;padding:0;overflow:hidden;background:#07060c}
+#intro.off{display:none}
+.th2{position:absolute;top:0;bottom:0;width:62%;overflow:hidden;animation:tIn .7s cubic-bezier(.2,.9,.2,1) both}
+.th2.l{left:0;background:linear-gradient(160deg,#7a2a06,#14070a 75%);clip-path:polygon(0 0,100% 0,62% 100%,0 100%);--x:-100%}
+.th2.r{right:0;background:linear-gradient(200deg,#0b357a,#060a18 75%);clip-path:polygon(38% 0,100% 0,100% 100%,0 100%);--x:100%}
+.th2 img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.th2.r img{transform:scaleX(-1)}
+#intro .tsh{position:absolute;inset:0;background:linear-gradient(rgba(7,6,12,.55),transparent 18%,transparent 48%,rgba(7,6,12,.95) 82%)}
+#intro .tgar{position:absolute;top:-10%;bottom:-10%;left:50%;width:3px;margin-left:-1px;background:linear-gradient(transparent,#fff,transparent);box-shadow:0 0 18px 4px #ffcf4a;transform:rotate(12deg);animation:tGar .5s .6s both}
+#intro .tbx{position:absolute;left:0;right:0;bottom:0;padding:0 16px 26px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#intro .tbx h1{font:400 clamp(58px,min(21vw,24vh),150px)/1 Anton,Impact,sans-serif;letter-spacing:6px;background:linear-gradient(#fff 30%,#ffcf4a 55%,#b86b00);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 0 #6e0f1c) drop-shadow(0 10px 14px #000);animation:tLogo .7s .5s cubic-bezier(.2,1.4,.4,1) both}
+#intro .tsub{font-size:clamp(10px,3vw,14px);letter-spacing:5px;color:#f4e9d0;border-top:1px solid #ffcf4a;border-bottom:1px solid #ffcf4a;padding:6px 10px;animation:tFade .6s 1s both}
+#intro .blink{font-size:14px;letter-spacing:4px;margin-top:22px;color:#fff}
+#intro .tcr{font-size:10px;letter-spacing:2px;opacity:.55}
+@keyframes tIn{from{translate:var(--x) 0}to{translate:0 0}}
+@keyframes tGar{from{opacity:0;scale:1 0}to{opacity:1;scale:1 1}}
+@keyframes tLogo{from{scale:1.8;opacity:0}to{scale:1;opacity:1}}
+@keyframes tFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.th2,#intro .tgar,#intro .tbx h1,#intro .tsub{animation:none}}
 </style>
 <script src="biodata.js"></script>
 <script src="story.js"></script>
@@ -180,9 +191,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </div>
 
 <div id="intro" class="ov off" tabindex="0" role="button" aria-label="Tekan untuk mula">
-  <h1>AZULIA</h1>
-  <canvas id="ic" width="160" height="90"></canvas>
-  <div class="blink">TEKAN UNTUK MULA</div>
+  <div class="th2 l"><img src="harimau1.png" alt="Harimau" onerror="this.style.visibility='hidden'"></div>
+  <div class="th2 r"><img src="adli1.png" alt="Adli" onerror="this.style.visibility='hidden'"></div>
+  <div class="tsh"></div><div class="tgar"></div>
+  <canvas id="ic" width="160" height="90" hidden></canvas>
+  <div class="tbx">
+    <h1>AZULIA</h1>
+    <div class="tsub">MALAY INDIE FIGHTING GAME</div>
+    <div class="blink">TEKAN UNTUK MULA</div>
+    <div class="tcr">© 2026 GAGAKZ STUDIO</div>
+  </div>
 </div>
 
 <div id="menu" class="ov off">
@@ -1478,6 +1496,11 @@ render=function(){
  g.restore();
 };
 })();
+</script>
+<script>
+(()=>{const r=document.createElement('div');r.id='mrow';const m=$('menu');
+[...m.querySelectorAll('.mode')].sort((a,b)=>(b.dataset.m==='story')-(a.dataset.m==='story')).forEach(b=>r.appendChild(b));
+m.querySelector('h1').after(r)})();
 </script>
 </body>
 </html>
